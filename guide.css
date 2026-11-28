@@ -129,3 +129,5 @@ section:target .eyebrow::before {
   *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
 }
 .pilar-tab.active .tab-n { color: var(--secundary-200); }
+
+@media (min-width:769px) and (max-width:1050px) { .nav-inner { padding-inline:12px; gap:6px } .nav-links a { padding-inline:5px; font-size:12px } }
