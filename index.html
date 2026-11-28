@@ -1607,48 +1607,36 @@ Avoid:   "confianza alta/media/baja" si no está validado y calibrado</pre>
     <div class="reveal">
       <div class="eyebrow eyebrow-pu">Para ir más lejos</div>
       <h2 class="section-h2">Más profundo: conceptos clave para seguir creciendo</h2>
-      <p class="section-lead">Cuando ya entiendes la base, empiezan a aparecer conceptos que ayudan a diseñar mejor sistemas más complejos. No necesitas dominarlos técnicamente desde el primer día, pero sí te conviene reconocerlos y entender por qué importan.</p>
+<p class="section-lead">Cuando ya entiendes la base, empiezan a aparecer conceptos que ayudan a diseñar mejor sistemas más complejos. No necesitas dominarlos técnicamente desde el primer día, pero sí te conviene reconocerlos y entender por qué importan. Los conceptos básicos de contexto, herramientas, RAG y memoria ya están en los pilares 1 y 3. Aquí van un paso más allá.</p>
     </div>
-    <div class="profundo-grid">
-      <div class="profundo-card reveal">
-        <div class="profundo-num">Concepto 01</div>
-        <h3>Context Engineering</h3>
-        <p>No se trata solo de escribir un buen prompt. Se trata de diseñar qué contexto recibe el sistema para poder responder mejor: instrucciones, memoria, datos disponibles, herramientas conectadas y límites. Entender esto te ayuda a saber por qué una AI responde bien en un momento y mal en otro.</p>
-      </div>
-      <div class="profundo-card reveal">
-        <div class="profundo-num">Concepto 02</div>
-        <h3>Orquestador de prompts</h3>
-        <p>En muchos productos AI no existe un solo prompt. Existen varias instrucciones funcionando juntas según la tarea, el momento o el tipo de usuario. El orquestador decide qué contexto, qué reglas y qué prompt convienen en cada paso. Esto cambia cómo pensamos la experiencia: no diseñas solo una interfaz, también diseñas la lógica que organiza la conversación.</p>
-      </div>
-      <div class="profundo-card reveal">
-        <div class="profundo-num">Concepto 03</div>
-        <h3>Memoria del sistema</h3>
-        <p>La memoria define qué recuerda la AI, durante cuánto tiempo y con qué nivel de prioridad. No toda memoria mejora la experiencia — a veces recordar demasiado también genera fricción o incomodidad. Diseñar memoria es decidir qué ayuda, qué sobra y qué debe poder borrarse.</p>
-      </div>
-      <div class="profundo-card reveal">
-        <div class="profundo-num">Concepto 04</div>
-        <h3>Herramientas y tool use</h3>
-        <p>Muchas AI ya no solo responden texto: también consultan herramientas, llaman APIs, buscan documentos o ejecutan acciones. Esto implica diseñar no solo una respuesta, sino el momento exacto en que el sistema consulta, verifica o actúa.</p>
-      </div>
-      <div class="profundo-card reveal">
-        <div class="profundo-num">Concepto 05</div>
-        <h3>RAG — recuperación de información</h3>
-        <p>Un modelo no siempre debe "inventar" desde lo que aprendió antes. A veces necesita consultar información externa y actual. RAG es una forma de darle acceso a contenido relevante antes de responder. Para UX, esto importa porque afecta confianza, precisión, trazabilidad y explicación.</p>
-      </div>
-      <div class="profundo-card reveal">
-        <div class="profundo-num">Concepto 06</div>
-        <h3>Reglas vs. modelo</h3>
-        <p>No todo debe resolverse con AI generativa. Algunas partes funcionan mejor con reglas fijas; otras con modelos más flexibles. Entender esta diferencia ayuda a diseñar experiencias más claras, más predecibles y más seguras.</p>
-      </div>
-      <div class="profundo-card reveal">
-        <div class="profundo-num">Concepto 07</div>
-        <h3>Alineación</h3>
-        <p>Alineación significa que el sistema se comporte de forma útil y coherente con la intención del producto, las necesidades del usuario y ciertos límites. Cuando no hay buena alineación, la AI puede responder "bien" en apariencia, pero no ayudar de verdad.</p>
-      </div>
-    </div>
-    <div class="profundo-callout reveal">
-      No necesitas dominar estos conceptos de inmediato. Pero empezar a reconocerlos cambia tu forma de leer productos AI y te prepara para colaborar mejor con equipos técnicos, producto y datos.
-    </div>
+<div class="profundo-grid"><div class="profundo-card reveal"><div class="profundo-num">Concepto 01</div><h3>Context Engineering</h3><p>Diseñar qué información recibe el sistema en cada paso: seleccionar, recuperar, priorizar y compactar el contexto. El contexto es un recurso limitado: más información no siempre da mejores respuestas.</p></div>
+<div class="profundo-card reveal">
+<div class="profundo-num">Concepto 02</div>
+<h3>Orquestación de sistemas de IA</h3>
+<p>Coordinar modelos, pasos, herramientas y reglas para resolver una tarea. A veces lo decide un flujo predefinido y a veces un agente; no asumas que siempre decide un modelo. Para UX: diseñas también la lógica que organiza la experiencia.</p>
+</div>
+<div class="profundo-card reveal">
+<div class="profundo-num">Concepto 03</div>
+<h3>Memoria del sistema</h3>
+<p>Distingue contexto temporal, información persistente, datos de cuenta y personalización. Recordar no es entrenar: guardar una preferencia no cambia el modelo. Diseñar memoria es decidir qué ayuda, qué sobra, cuánto dura y qué se puede gestionar o borrar de verdad.</p>
+</div>
+<div class="profundo-card reveal"><div class="profundo-num">Concepto 04</div><h3>Herramientas y tool use</h3><p>Cuando el sistema consulta APIs, busca documentos o ejecuta acciones, aparecen nuevas decisiones: qué permisos tiene cada herramienta, qué pasa si falla y qué efectos secundarios tiene una acción.</p></div>
+<div class="profundo-card reveal"><div class="profundo-num">Concepto 05</div><h3>RAG — recuperación de información</h3><p>Recupera información relevante para apoyar la respuesta. Mejora la trazabilidad, pero por sí solo no garantiza actualidad, exactitud ni citas fieles. La calidad de las fuentes y de la recuperación también se diseña y se evalúa.</p></div>
+<div class="profundo-card reveal"><div class="profundo-num">Concepto 06</div><h3>Reglas y modelo: sistemas híbridos</h3><p>Muchos productos combinan reglas fijas (validaciones, permisos, cálculos) con modelos flexibles (lenguaje, clasificación). Saber qué parte resuelve cada uno ayuda a diseñar experiencias más predecibles y seguras.</p></div>
+<div class="profundo-card reveal">
+<div class="profundo-num">Concepto 07</div>
+<h3>Alineación del comportamiento</h3>
+<p>Que el sistema se comporte de forma coherente con los objetivos y las restricciones del producto y con las necesidades de las personas. No confundir con todo el campo de investigación de AI alignment.</p>
+</div>
+</div>
+<div class="guide-block" id="emergentes">
+<h3>Conceptos emergentes para seguir explorando</h3>
+<p>Son términos que verás cada vez más. Sus nombres y límites cambian entre proveedores, así que entiéndelos por su función. No necesitas implementarlos.</p>
+<div class="concept-tags"><span class="pbadge bp">Agent harness</span> <span class="pbadge bp">Agent skills</span> <span class="pbadge bp">Observabilidad y trazas</span> <span class="pbadge bp">Tareas de larga duración</span> <span class="pbadge bp">Coordinación entre agentes</span> <span class="pbadge bp">Evaluación automatizada</span> <span class="pbadge bp">Embeddings</span> <span class="pbadge bp">Recuperación semántica</span> <span class="pbadge bp">MCP</span> <span class="pbadge bp">A2A</span>
+</div>
+<p><strong>Harness:</strong> el entorno de ejecución que da a un modelo herramientas, contexto y restricciones para realizar tareas. No es una interfaz visual ni algo que todo UX-AI Designer deba construir.</p>
+<p><strong>Tu producto también lo usan agentes.</strong> Cada vez más, quien navega una web, rellena un formulario o consulta un catálogo es un agente que actúa en nombre de una persona. Diseñar para ese caso significa estructura clara, etiquetas comprensibles, acciones con confirmación y datos legibles. Muchas de esas decisiones coinciden con las buenas prácticas de accesibilidad.</p>
+</div>
   </div>
 </section>
 
