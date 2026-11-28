@@ -287,3 +287,34 @@ section:target .eyebrow::before {
   .map-phase { margin-top: 0; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
   .map-step { flex: 1; }
 }
+
+/* Índice de lectura y contenido de cada pilar */
+.pillar-reader { display:grid; grid-template-columns:minmax(185px, .75fr) minmax(0, 2.5fr); gap:clamp(28px, 5vw, 76px); align-items:start; margin-top:32px }
+.pillar-reader .pilares-tabs { display:grid; gap:2px; margin:0; }
+.pillar-reader [hidden] { display:none }
+.pillar-reader .pilar-tab { justify-content:flex-start; gap:14px; height:auto; min-height:44px; padding:9px 12px; border:0; background:transparent; text-align:left; font-size:14px }
+.pillar-reader .pilar-tab:hover { background:var(--brand-soft) }
+.pillar-reader .pilar-tab.active { color:var(--on-primary); background:var(--primary) }
+.pillar-select { display:none }
+.pilar-panels { min-width:0 }
+.pillar-reader .pilar-panel { margin:0; padding:0 0 24px; max-width:76ch }
+.pillar-reader .panel-h3 { font-size:clamp(26px, 3vw, 40px); line-height:1.1; text-wrap:balance; color:var(--ink-brand) }
+.pillar-reader .panel-desc { margin:16px 0 26px; max-width:68ch; line-height:1.65 }
+.pillar-detail { border-top:1px solid var(--border); padding:0 2px; color:var(--ink-brand) }
+.pillar-detail:last-of-type { border-bottom:1px solid var(--border) }
+.pillar-detail summary { display:flex; justify-content:space-between; gap:16px; align-items:center; min-height:54px; cursor:pointer; font:600 17px/1.35 var(--font-display); list-style:none }
+.pillar-detail summary::-webkit-details-marker { display:none }
+.pillar-detail summary::after { content:''; flex:none; width:8px; height:8px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); margin:0 6px 4px }
+.pillar-detail[open] summary::after { transform:rotate(225deg); margin-bottom:-4px }
+.pillar-detail summary:hover { color:var(--ink-accent) }
+.pillar-detail[open] { padding-bottom:20px }
+.pillar-concept { margin:20px 0 0; max-width:68ch }
+.pillar-concept h4 { margin:0 0 6px; font-size:18px }
+.pillar-concept p, .pillar-detail .llevalo-qs li { font-size:15px; line-height:1.65 }
+.pillar-reader .pilar-panel > p:last-child, .pillar-reader .pilar-panel > a { display:block; margin-top:16px }
+@media (max-width:768px) {
+  .pillar-reader { display:block; margin-top:22px }
+  .pillar-reader .pilares-tabs { display:none }
+  .pillar-select:not([hidden]) { display:block; width:100%; min-height:46px; padding:8px 12px; margin:0 0 24px; color:var(--ink-brand); background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); font:500 16px var(--font-display) }
+}
+.pillar-reader:has(.pilares-tabs[hidden]) { display:block }
