@@ -39,9 +39,6 @@ nav { background: var(--bg); backdrop-filter: none; }
 .eyebrow, .antes-kicker, .truth-num, .mcard-num, .shift-num, .profundo-num, .pnum { font-family: var(--font-mono); }
 .truth-num, .mcard-num, .shift-num { color: var(--ink-muted); font-size: 18px; }
 .antes-callout { color: var(--ink-brand); opacity: 1; }
-.sentir-tag { background: var(--brand-soft); border-color: var(--border); }
-.sentir-tag:nth-child(3n+2) { background: var(--tertiary-soft); color: var(--on-tertiary-soft); }
-.sentir-tag:nth-child(3n) { background: var(--support-soft); color: var(--on-support-soft); }
 .truth-card, .mmet-card, .qcard, .rcard, .profundo-card, .shift-card, .mcard, .error-card, .recs-card { background: var(--surface); border: 1px solid var(--border); box-shadow: none; }
 .ph { display: inline-block; width: 1.25em; height: 1.25em; vertical-align: -.2em; }
 .mmet-icon, .qcard-icon, .rcard-icon {
