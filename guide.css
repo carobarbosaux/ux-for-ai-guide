@@ -323,13 +323,9 @@ section:target .eyebrow::before {
 .guide-feature header { margin-bottom:24px; max-width:70ch }
 .guide-feature header h3 { font:600 clamp(24px,3vw,36px)/1.15 var(--font-display); letter-spacing:-.025em; text-wrap:balance }
 .guide-feature header p { margin-top:12px; line-height:1.65 }
-.skill-paths { list-style:none }
-.skill-paths li { display:flex; align-items:baseline; justify-content:space-between; gap:20px; padding:12px 0 }
-.skill-paths li + li { border-top:1px solid var(--border) }
 .guide-feature h4 { font:600 18px/1.35 var(--font-display) }
-.skill-paths p, .dimension-line p, .feature-note p { margin-top:4px; line-height:1.6 }
-.skill-paths a, .guide-feature .feature-note a { color:var(--ink-brand); text-underline-offset:.2em }
-.skill-paths a { flex:none; padding-block:8px }
+.dimension-line p, .feature-note p { margin-top:4px; line-height:1.6 }
+.guide-feature .feature-note a { color:var(--ink-brand); text-underline-offset:.2em }
 .guide-feature .feature-note { max-width:70ch; margin:24px 0 0; padding:16px 20px; background:var(--brand-soft); color:var(--on-brand-soft); border-radius:var(--radius-sm) }
 .dimension-line { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:clamp(24px,5vw,64px); border-top:1px solid var(--border); padding:20px 0 }
 .dimension-line dl { display:grid; grid-template-columns:auto 1fr; align-items:baseline; gap:8px 16px }
@@ -341,6 +337,24 @@ section:target .eyebrow::before {
   .dimension-line, .dimension-line dl, .reference-list { grid-template-columns:1fr; gap:4px }
   .dimension-line dl { margin-top:8px }
   .dimension-line dd + dt, .reference-list dd + dt { margin-top:10px }
-  .skill-paths li { display:block }
-  .skill-paths a { display:inline-block }
+}
+
+.practice-map { width:100%; border-collapse:collapse; text-align:left; color:var(--ink-brand); line-height:1.5 }
+.practice-map thead th { padding:12px 16px; background:var(--primary); color:var(--on-primary); font:500 15px/1.4 var(--font-display) }
+.practice-map thead th:first-child { width:37% }
+.practice-map .practice-group th { padding:14px 16px; background:var(--brand-soft); color:var(--on-brand-soft); font:600 18px/1.4 var(--font-display) }
+.practice-row > * { padding:12px 16px; border-bottom:1px solid var(--border); vertical-align:baseline; font-size:15px }
+.practice-row th { font-weight:500 }
+.practice-row a, .practice-template a { color:var(--ink-brand); text-underline-offset:.2em }
+.practice-row td:last-child { white-space:nowrap }
+.practice-template { padding-top:12px }
+@media (max-width:680px) {
+  .practice-map, .practice-map tbody, .practice-map tr, .practice-map th, .practice-map td { display:block }
+  .practice-map thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .practice-map .practice-group th { padding:10px 12px }
+  .practice-row { padding:14px 12px 8px; border-bottom:1px solid var(--border) }
+  .practice-row > * { padding:0; border:0 }
+  .practice-row th { font:600 17px/1.4 var(--font-display) }
+  .practice-row td { margin-top:4px }
+  .practice-row a { display:inline-flex; align-items:center; min-height:44px }
 }
