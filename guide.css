@@ -192,3 +192,22 @@ section:target .eyebrow::before {
 .mmet-note { background:var(--tertiary-soft); color:var(--on-tertiary-soft) }
 .mmet-note strong,.mmet-note a { color:inherit }
 .ux-ai-wrap > .ux-ai-callout { color:var(--on-primary) }
+
+.assessment-choice {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  gap: 10px;
+  cursor: pointer;
+}
+.assessment-choice input { width: 20px; height: 20px; accent-color: var(--ink-brand); cursor: pointer; }
+.assessment-choice span { display: none; }
+@media (max-width: 640px) {
+  #autodiagnostico thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  #autodiagnostico tbody, #autodiagnostico tr, #autodiagnostico td, #autodiagnostico th { display: block; }
+  #autodiagnostico tr { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 12px; }
+  #autodiagnostico tbody :is(th, td) { border: 0; padding: 0; }
+  #autodiagnostico td[data-label="Pregunta"] { padding-block: 4px 8px; }
+  .assessment-choice span { display: inline; }
+}
