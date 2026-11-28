@@ -64,30 +64,6 @@ footer, footer a { color: var(--secundary-200); }
   .nav-links.open a { display: block; padding: 12px; }
   .nav-inner { padding-inline: 20px; }
 }
-/* En la composición de dos columnas, el título entra antes que el índice. */
-@media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
-  .cover-intro h1,
-  .cover-intro p,
-  .cover-cta,
-  .cover .contents {
-    animation: desktop-entry 620ms cubic-bezier(.2, .7, .25, 1) backwards;
-  }
-  .cover-intro p { animation-delay: 90ms; }
-  .cover-cta { animation-delay: 150ms; }
-  .cover .contents { animation-delay: 200ms; }
-
-  .reveal.visible {
-    --entry-distance: 32px;
-    animation-duration: 680ms;
-  }
-  .reveal.visible.d2 { animation-delay: 45ms; }
-  .reveal.visible.d3 { animation-delay: 85ms; }
-  .reveal.visible.d4 { animation-delay: 120ms; }
-}
-@keyframes desktop-entry {
-  from { opacity: .28; transform: translateY(18px); }
-  to { opacity: 1; transform: none; }
-}
 /* Las flechas responden dentro del enlace para mantener estable el área de clic. */
 @media (prefers-reduced-motion: no-preference) {
   .cover-cta span, .contents a::after {
