@@ -57,6 +57,10 @@ footer, footer a { color: var(--secundary-200); }
   .cover { grid-template-columns: 1fr; gap: 32px; }
   .cover h1 { font-size: clamp(38px, 8vw, 50px); }
   .nav-hamburger { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+  .nav-hamburger[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-hamburger[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+  .contents a:active { background: var(--surface-brand); }
   .nav-links.open a { display: block; padding: 12px; }
   .nav-inner { padding-inline: 20px; }
 }
@@ -73,8 +77,44 @@ footer, footer a { color: var(--secundary-200); }
   }
   .pilar-tab.active .tab-n { display: inline-block; animation: select-pillar 180ms ease-out; }
   @media (max-width: 768px) {
+    .nav-hamburger span { transition: transform 160ms ease-out, opacity 100ms ease-out; }
     .nav-links.open { transform-origin: top; animation: open-menu 160ms ease-out; }
   }
+}
+/* El marcador identifica el capítulo elegido desde el índice. */
+section:target .eyebrow::before {
+  content: "";
+  width: 14px;
+  height: 2px;
+  background: currentColor;
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  section:target .eyebrow::before { animation: chapter-mark 180ms ease-out; }
+}
+@keyframes chapter-mark {
+  from { transform: scaleX(.2); }
+  to { transform: scaleX(1); }
+}
+/* El borde de la cabecera indica cuánto se ha recorrido de la guía. */
+@supports (animation-timeline: scroll(root block)) {
+  @media (prefers-reduced-motion: no-preference) {
+    nav::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      background: var(--ink-accent);
+      pointer-events: none;
+      transform-origin: left;
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes reading-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 @keyframes select-pillar {
   from { opacity: .55; transform: translateY(2px); }
