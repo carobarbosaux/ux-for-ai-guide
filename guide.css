@@ -133,3 +133,13 @@ section:target .eyebrow::before {
 @media (min-width:769px) and (max-width:1050px) { .nav-inner { padding-inline:12px; gap:6px } .nav-links a { padding-inline:5px; font-size:12px } }
 
 .revision-note { font-size:.8125rem; margin-block:1rem .5rem; color:var(--ink-muted) }
+
+.guide-block { margin-block-start:clamp(32px,5vw,64px); min-width:0 }
+.guide-block > h3 { margin-bottom:12px }
+.guide-block > p { max-width:72ch; margin-block:12px }
+.table-scroll { max-width:100%; overflow-x:auto; margin-block:18px }
+.table-scroll table { width:100%; border-collapse:collapse; font-size:.875rem; text-align:start }
+.table-scroll caption { text-align:start; font-weight:600; padding-bottom:8px }
+.table-scroll th,.table-scroll td { text-align:start; padding:12px; border-bottom:1px solid var(--border); vertical-align:top }
+.table-scroll thead { background:var(--brand-soft); color:var(--ink-brand) }
+.superpower-strip a { color:var(--on-primary); text-decoration:underline }
