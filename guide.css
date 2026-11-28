@@ -181,3 +181,5 @@ section:target .eyebrow::before {
 @media(max-width:768px) { .progression tbody { grid-template-columns:1fr } .progression tr:not(:last-child)::after { content:"↓"; top:100%; left:calc(50% - 12px) } }
 
 #portafolio,.pcard > p { color:var(--on-primary) } #portafolio li { margin-block:10px }
+
+.errores-grid { grid-template-columns:repeat(2,minmax(0,1fr)) } @media(max-width:640px) { .errores-grid { grid-template-columns:1fr } }
