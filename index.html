@@ -4,67 +4,52 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>UX for AI Guide — Tu Viaje hacia el AI Design</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="brand/tokens.css" />
 <style>
 /* ─── TOKENS ─── */
 :root {
-  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  /* Neutral */
-  --bg:        #FFFFFF;
-  --page-bg:   #f6f6f6;
-  --border:    #f1f1f1;
-  --divider:   #fafafa;
-  --text:      #1f2933;
-  --text-sec:  #3d3d3d;
-  --text-sm:   #9CA3AF;
-  /* Purple — creative / hero */
-  --pu-lt:  #9d87e3;
-  --pu-md:  #7A67F8;
-  --pu-dk:  #2d4fd6;
-  /* Blue — structure / roadmap */
-  --bl-lt:  #7FAEFF;
-  --bl-md:  #4A86F7;
-  --bl-dk:  #df5900;
-  /* Green — collections / recursos */
-  --gr-lt:  #85dd9e;
-  --gr-md:  #4C9C7D;
-  --gr-dk:  #1E4F3A;
-  /* Yellow — illustration accents only */
-  --ye-sf:  #F7E6A8;
-  --ye-wm:  #F3D36C;
-  --ye-gd:  #D9B24C;
-  /* Paper — editorial */
-  --pa-cr:  #F6F1E7;
-  --pa-wm:  #EFE7D6;
-  --pa-bg:  #E2D6BF;
-  /* Dark — editorial dark */
-  --dk-sf:  #4e3879;
-  --dk-wm:  #1B1E23;
-  /* ── Craft section backgrounds ── */
-  --pw:     #CDD8FF;   /* periwinkle */
-  --pw-lt:  #E8EEFF;   /* periwinkle light */
-  --pt:     #FFD5BE;   /* peach */
-  --pt-lt:  #FFF0E6;   /* peach light */
-  --mn:     #7eb599;   /* mint */
-  --mn-lt:  #E5F7EF;   /* mint light */
-  --bt:     #FFE9A0;   /* butter */
-  --bt-lt:  #FFFBEC;   /* butter light */
-  --sg:     #D4E8CB;   /* sage */
-  /* ── Craft accent colors ── */
-  --ac-blue:   #2D4FD6;
-  --ac-coral:  #D44C2A;
-  --ac-teal:   #0a4b30;
-  --ac-amber:  #B8720A;
-  --ac-forest: #1F5C3A;
-  /* Components */
-  --sh-card:  0px 2px 8px rgba(0,0,0,0.04);
-  --sh-hover: 0px 6px 18px rgba(0,0,0,0.06);
-  --r-card: 12px;
-  --r-btn:  10px;
-  --r-in:   10px;
+  --font: var(--font-sans);
+  --page-bg: var(--bg);
+  --divider: var(--border);
+  --text: var(--ink-brand);
+  --text-sec: var(--ink);
+  --text-sm: var(--ink-muted);
+  --pu-lt: var(--primary-500);
+  --pu-md: var(--ink-brand);
+  --pu-dk: var(--ink-brand);
+  --bl-lt: var(--secundary-200);
+  --bl-md: var(--primary-500);
+  --bl-dk: var(--ink-brand);
+  --gr-lt: var(--tertiary-200);
+  --gr-md: var(--cta-green);
+  --gr-dk: var(--on-tertiary-soft);
+  --ye-sf: var(--support-soft);
+  --ye-wm: var(--support-400);
+  --ye-gd: var(--support-800);
+  --pa-cr: var(--bg);
+  --pa-wm: var(--surface-sunken);
+  --pa-bg: var(--border);
+  --dk-sf: var(--primary);
+  --dk-wm: var(--primary-900);
+  --pw: var(--surface-brand);
+  --pw-lt: var(--brand-soft);
+  --pt: var(--accent-soft);
+  --pt-lt: var(--accent-soft);
+  --mn: var(--tertiary-soft);
+  --mn-lt: var(--tertiary-50);
+  --bt: var(--support-soft);
+  --bt-lt: var(--support-50);
+  --sg: var(--tertiary-soft);
+  --ac-blue: var(--ink-brand);
+  --ac-coral: var(--accent-strong);
+  --ac-teal: var(--cta-green);
+  --ac-amber: var(--on-support-soft);
+  --ac-forest: var(--cta-green);
+  --r-card: var(--radius-md);
+  --r-btn: var(--radius-sm);
+  --r-in: var(--radius-sm);
+  --sh-card: none;
+  --sh-hover: var(--shadow-hairline);
   --t: 0.18s ease;
 }
 
@@ -80,15 +65,6 @@ a { color: var(--pu-md); }
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--page-bg); }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-
-/* ─── GRAIN MIXIN ─── */
-.grain { position: relative; }
-.grain::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
-  opacity: 0.07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 200px 200px;
-}
 
 /* ─── NAV ─── */
 nav {
@@ -183,65 +159,9 @@ section { padding: 96px 0; }
   height: 32px; padding: 0 14px; border-radius: 999px;
   font-size: 13px; font-weight: 500; border: 1px solid; background: rgba(255,255,255,0.65);
 }
-.chip-pu { border-color: rgba(122,103,248,0.25); color: var(--pu-dk); }
-.chip-bl { border-color: rgba(122,103,248,0.25); color: var(--pu-dk); }
+.chip-pu { border-color: rgba(8,27,68,0.25); color: var(--pu-dk); }
+.chip-bl { border-color: rgba(8,27,68,0.25); color: var(--pu-dk); }
 .chip-ne { border-color: var(--border); color: var(--text-sec); }
-
-/* ═══════════════════════════════════════
-   HERO — Purple palette
-═══════════════════════════════════════ */
-#hero {
-  background: #39227e;
-  min-height: 100vh; display: flex; align-items: center; justify-content: center;
-  text-align: center; padding: 80px 32px 64px;
-  position: relative; overflow: hidden;
-}
-/* Grain */
-#hero::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
-  opacity: 0.08;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 200px 200px;
-}
-/* No blobs */
-.h-blob { display: none; }
-/* SVG mountain shapes */
-.h-mountains { position: absolute; bottom: 0; left: 0; right: 0; pointer-events: none; z-index: 1; }
-.hero-content { position: relative; z-index: 2; max-width: 740px; }
-
-.h-eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(127,170,255,0.14); border: 1px solid rgba(127,170,255,0.3);
-  color: #9DBEFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-  padding: 6px 14px; border-radius: 999px; margin-bottom: 28px;
-  opacity: 0; transform: translateY(12px); animation: fadeUp 0.6s 0.15s forwards;
-}
-.h-eyebrow::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #9DBEFF; }
-.h-h1 {
-  font-size: clamp(36px, 5.5vw, 56px); font-weight: 700; font-family: var(--font-display);
-  letter-spacing: -0.03em; line-height: 1.1;
-  color: #fff; margin-bottom: 20px;
-  opacity: 0; transform: translateY(16px); animation: fadeUp 0.7s 0.3s forwards;
-}
-.h-h1 .accent {
-  color: var(--pu-lt);
-}
-.h-sub {
-  font-size: 16px; line-height: 26px; color: rgba(255,255,255,0.6); max-width: 500px; margin: 0 auto 36px;
-  opacity: 0; transform: translateY(12px); animation: fadeUp 0.6s 0.45s forwards;
-}
-.h-actions {
-  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
-  opacity: 0; transform: translateY(12px); animation: fadeUp 0.6s 0.6s forwards;
-}
-.h-scroll {
-  position: absolute; bottom: 28px; left: 0; right: 0; margin: 0 auto; width: fit-content;
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-  color: rgba(255,255,255,0.28); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; z-index: 2;
-  opacity: 0; animation: fadeUp 0.6s 1.1s forwards;
-}
-.h-scroll-line { width: 1px; height: 28px; background: linear-gradient(to bottom, rgba(255,255,255,0.28), transparent); }
-@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
 
 /* ═══════════════════════════════════════
    INTRO — Paper palette
@@ -280,23 +200,19 @@ section { padding: 96px 0; }
 .qcard-items li::before { content: '—'; color: var(--text-sm); flex-shrink: 0; }
 .superpower-strip {
   grid-column: 1 / -1;
-  background: #1a3228; border-radius: var(--r-card);
+  background: var(--primary); border-radius: var(--r-card);
   padding: 28px 32px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
   position: relative; overflow: hidden;
 }
-.superpower-strip::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.08;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 200px;
-}
-.superpower-strip h3 { font-size: 20px; font-weight: 600; color: #9dffa5; margin-bottom: 6px; font-family: var(--font-display); }
-.superpower-strip p { font-size: 14px; line-height: 22px; color: rgba(255,255,255,0.62); max-width: 500px; }
+
+.superpower-strip h3 { font-size: 20px; font-weight: 600; color: var(--tertiary-200); margin-bottom: 6px; font-family: var(--font-display); }
+.superpower-strip p { font-size: 14px; line-height: 22px; color: var(--secundary-200); max-width: 500px; }
 
 /* ═══════════════════════════════════════
    AI DESIGN — White + blue-dark quote
 ═══════════════════════════════════════ */
-#aidesign { background: #E0F2FF; border-top: 1px solid #A8D8F0; border-bottom: 1px solid #A8D8F0; }
-.eyebrow-bl { color: #1A7AB8; }
+#aidesign { background: var(--surface-brand); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.eyebrow-bl { color: var(--ink-brand); }
 .mshift-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 16px; }
 .mcard {
   background: var(--bg); border: 1px solid var(--divider); border-radius: var(--r-card);
@@ -310,20 +226,16 @@ section { padding: 96px 0; }
 .mcard h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
 .mcard p { font-size: 14px; line-height: 22px; color: var(--text-sec); margin-bottom: 12px; }
 .mcard-insight {
-  padding: 10px 14px; background: #DCF0FF; border-left: 3px solid #4A90D0;
-  border-radius: 0 8px 8px 0; font-size: 13px; line-height: 20px; color: #1A5A8A;
+  padding: 10px 14px; background: var(--brand-soft); border-left: 3px solid var(--secundary-600);
+  border-radius: 0 8px 8px 0; font-size: 13px; line-height: 20px; color: var(--ink-brand);
 }
-.mcard-insight strong { color: #1A5A8A; }
+.mcard-insight strong { color: var(--ink-brand); }
 /* Central quote — vivid indigo */
 .central-q {
-  background: #1A2A5E;); border-radius: var(--r-card); padding: 40px; text-align: center;
+  background: var(--ink-brand); border-radius: var(--r-card); padding: 40px; text-align: center;
   position: relative; overflow: hidden;
 }
-.central-q::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 200px;
-}
+
 .cq-blob { display: none; }
 .central-q blockquote { font-size: 20px; font-weight: 500; font-family: var(--font-display); line-height: 1.55; color: #fff; margin-bottom: 12px; position: relative; z-index: 1; }
 .central-q cite { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(190, 242, 255, 0.75); font-style: normal; position: relative; z-index: 1; }
@@ -331,8 +243,8 @@ section { padding: 96px 0; }
 /* ═══════════════════════════════════════
    SHIFTS — El cambio de rol
 ═══════════════════════════════════════ */
-#shifts { background: #bcd7ff; border-top: 1px solid #d6f3fe; border-bottom: 1px solid #d6e9fe; }
-.eyebrow-vi { color: #3a55ed; }
+#shifts { background: var(--bg); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.eyebrow-vi { color: var(--ink-brand); }
 .shifts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 40px; }
 .shift-card {
   background: var(--bg); border: 1px solid var(--divider); border-radius: var(--r-card);
@@ -342,26 +254,26 @@ section { padding: 96px 0; }
 .shift-num { font-size: 36px; font-weight: 700; font-family: var(--font-display); color: var(--divider); line-height: 1; margin-bottom: 12px; letter-spacing: -0.03em; }
 .shift-arrow { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 13px; font-weight: 500; flex-wrap: wrap; }
 .sh-from { color: var(--text-sm); }
-.sh-to { color: #3a55ed; }
+.sh-to { color: var(--ink-brand); }
 .shift-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
 .shift-card p { font-size: 14px; line-height: 22px; color: var(--text-sec); margin-bottom: 12px; }
 .shift-card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .shift-card ul li { font-size: 13px; line-height: 20px; color: var(--text-sec); padding-left: 16px; position: relative; }
-.shift-card ul li::before { content: '→'; position: absolute; left: 0; color: #3a55ed; }
+.shift-card ul li::before { content: '→'; position: absolute; left: 0; color: var(--ink-brand); }
 .shift-layers { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
 .shift-layer { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 8px; }
-.shift-layer.cap { background: #EDE9FE; }
-.shift-layer.lim { background: #FEE2E2; }
-.shift-layer.ifc { background: #E0F2FE; }
+.shift-layer.cap { background: var(--brand-soft); }
+.shift-layer.lim { background: var(--accent-soft); }
+.shift-layer.ifc { background: var(--tertiary-soft); }
 .shift-layer-n { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; min-width: 80px; }
-.shift-layer.cap .shift-layer-n { color: #7C3AED; }
-.shift-layer.lim .shift-layer-n { color: #c53f3f; }
-.shift-layer.ifc .shift-layer-n { color: #5cb5e2; }
+.shift-layer.cap .shift-layer-n { color: var(--ink-brand); }
+.shift-layer.lim .shift-layer-n { color: var(--accent-strong); }
+.shift-layer.ifc .shift-layer-n { color: var(--on-tertiary-soft); }
 .shift-layer p { font-size: 13px; line-height: 19px; color: var(--text-sec); margin: 0; }
 .shift-trust-list { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
-.shift-trust-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--text-sec); line-height: 19px; padding: 8px 10px; background: #d6e4f8
+.shift-trust-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--text-sec); line-height: 19px; padding: 8px 10px; background: var(--brand-soft)
   ; border-radius: 8px; }
-.shift-trust-item::before { content: '?'; display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; min-width: 20px; background: #3a55ed; color: #fff; font-weight: 700; border-radius: 50%; font-size: 11px; }
+.shift-trust-item::before { content: '?'; display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; min-width: 20px; background: var(--ink-brand); color: #fff; font-weight: 700; border-radius: 50%; font-size: 11px; }
 
 /* ═══════════════════════════════════════
    PILARES — Neutral
@@ -391,7 +303,7 @@ section { padding: 96px 0; }
 .bp { background: var(--pw-lt); color: var(--ac-blue); }
 .bb { background: var(--mn-lt); color: var(--ac-teal); }
 .bg { background: var(--mn-lt); color: var(--ac-forest); }
-.bw { background: #C0F5FF; color: #0A5A6E; }
+.bw { background: var(--brand-soft); color: var(--ink-brand); }
 .bd { background: var(--divider); color: var(--text-sec); }
 .panel-h3 { font-size: 24px; font-weight: 600; font-family: var(--font-display); letter-spacing: -0.02em; margin-bottom: 10px; }
 .panel-desc { font-size: 15px; line-height: 24px; color: var(--text-sec); margin-bottom: 20px; }
@@ -408,7 +320,7 @@ section { padding: 96px 0; }
 .ccard p { font-size: 13px; line-height: 20px; color: var(--text-sec); }
 .ccard p strong { color: var(--text); }
 .pblock { background: var(--dk-wm); border-radius: 8px; padding: 12px 16px; margin-top: 8px; font-family: 'Fira Mono','Courier New',monospace; font-size: 12px; line-height: 20px; color: #94a3b8; }
-.pk { color: #7FAEFF; } .pv { color: #fcf400; }
+.pk { color: var(--secundary-300); } .pv { color: var(--support-300); }
 /* Chat demo */
 .chat-demo { background: var(--page-bg); border: 1px solid var(--border); border-radius: var(--r-card); padding: 20px; margin-top: 20px; }
 .chat-label { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-sm); margin-bottom: 14px; }
@@ -417,7 +329,7 @@ section { padding: 96px 0; }
 .bubble { max-width: 75%; padding: 9px 14px; border-radius: 12px; font-size: 13px; line-height: 20px; }
 .b-user { background: var(--text); color: #fff; border-top-right-radius: 4px; }
 .b-asst { background: var(--bg); border: 1px solid var(--border); color: var(--text); border-top-left-radius: 4px; }
-.b-sys { background: #31be7f; border: 1px solid #1a3228; color: var(--gr-dk); font-size: 12px; width: 100%; max-width: 100%; }
+.b-sys { background: var(--tertiary-soft); border: 1px solid var(--primary); color: var(--gr-dk); font-size: 12px; width: 100%; max-width: 100%; }
 .typing { display: flex; gap: 4px; align-items: center; padding: 10px 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; border-top-left-radius: 4px; width: fit-content; }
 .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--text-sm); animation: blink 1.2s infinite; }
 .dot:nth-child(2) { animation-delay: 0.2s; }
@@ -427,15 +339,11 @@ section { padding: 96px 0; }
 /* ═══════════════════════════════════════
    ROADMAP — Blue dark palette
 ═══════════════════════════════════════ */
-#roadmap { background: #1a3228; position: relative; overflow: hidden; }
-#roadmap::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 200px;
-}
+#roadmap { background: var(--primary); position: relative; overflow: hidden; }
+
 .rm-blob { display: none; }
 #roadmap .section-h2 { color: #fff; }
-#roadmap .section-lead { color: rgba(255,255,255,0.55); }
+#roadmap .section-lead { color: var(--secundary-200); }
 #roadmap .eyebrow { color: var(--gr-lt); }
 .roadmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; position: relative; z-index: 1; }
 .pcard {
@@ -448,29 +356,29 @@ section { padding: 96px 0; }
 .p2::before { background: var(--gr-lt); }
 .p3::before { background: var(--bl-lt); }
 .p4::before { background: var(--ye-wm); }
-.pcard .pnum { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.38); margin-bottom: 6px; }
+.pcard .pnum { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--secundary-200); margin-bottom: 6px; }
 .pcard h3 { font-size: 20px; font-weight: 600; color: #fff; margin-bottom: 4px; }
-.pcard .pwks { font-size: 12px; color: rgba(255,255,255,0.38); margin-bottom: 12px; }
-.pcard .pgoal { font-size: 13px; line-height: 20px; color: rgba(255,255,255,0.58); background: rgba(255,255,255,0.06); border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; }
+.pcard .pwks { font-size: 12px; color: var(--secundary-200); margin-bottom: 12px; }
+.pcard .pgoal { font-size: 13px; line-height: 20px; color: var(--secundary-200); background: rgba(255,255,255,0.06); border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; }
 .ptags { display: flex; flex-wrap: wrap; gap: 6px; }
-.ptag { font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.11); color: rgba(255,255,255,0.68); }
+.ptag { font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.11); color: var(--secundary-200); }
 
 /* ═══════════════════════════════════════
    REFLEXIÓN — Paper warm palette
 ═══════════════════════════════════════ */
-#reflexion { background: #ededed; border-top: 1px solid #B8A4F8; border-bottom: 1px solid #B8A4F8; }
-#reflexion .eyebrow { color: #6B45D0; }
+#reflexion { background: var(--surface-brand); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+#reflexion .eyebrow { color: var(--ink-brand); }
 .refl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 24px; }
-.rcard { background: rgba(255,255,255,0.85); border: 1px solid #C0ADFA; border-radius: var(--r-card); padding: 24px; box-shadow: var(--sh-card); transition: box-shadow var(--t), transform var(--t); }
+.rcard { background: rgba(255,255,255,0.85); border: 1px solid var(--border); border-radius: var(--r-card); padding: 24px; box-shadow: var(--sh-card); transition: box-shadow var(--t), transform var(--t); }
 .rcard:hover { box-shadow: var(--sh-hover); transform: translateY(-2px); }
 .rcard-icon { font-size: 24px; margin-bottom: 14px; display: block; }
 .rcard h3 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
 .rcard-qs li { font-size: 13px; line-height: 18px; color: var(--text-sec); padding: 7px 0; border-bottom: 1px solid var(--pa-bg); display: flex; gap: 8px; align-items: flex-start; }
 .rcard-qs li:last-child { border-bottom: none; }
-.rcard-qs li::before { content: '?'; font-weight: 600; color: #6B45D0; flex-shrink: 0; font-size: 12px; margin-top: 1px; }
+.rcard-qs li::before { content: '?'; font-weight: 600; color: var(--ink-brand); flex-shrink: 0; font-size: 12px; margin-top: 1px; }
 /* Journal */
-.journal-wrap { background: rgba(255,255,255,0.85); border: 1px solid #C0ADFA; border-radius: var(--r-card); overflow: hidden; box-shadow: var(--sh-card); }
-.journal-head { padding: 16px 24px; border-bottom: 1px solid #C0ADFA; display: flex; align-items: center; gap: 10px; }
+.journal-wrap { background: rgba(255,255,255,0.85); border: 1px solid var(--border); border-radius: var(--r-card); overflow: hidden; box-shadow: var(--sh-card); }
+.journal-head { padding: 16px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
 .jdot { width: 8px; height: 8px; border-radius: 50%; background: var(--gr-md); }
 .journal-head h3 { font-size: 15px; font-weight: 600; }
 .journal-body { padding: 24px; }
@@ -478,12 +386,12 @@ section { padding: 96px 0; }
 .jlabel { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-sm); margin-bottom: 6px; }
 .jta { width: 100%; background: rgba(255,255,255,0.8); border: 1px solid var(--pa-bg); border-radius: var(--r-in); padding: 10px 14px; font-family: var(--font); font-size: 13px; color: var(--text); resize: none; height: 80px; outline: none; transition: border-color var(--t); }
 .jta::placeholder { color: var(--text-sm); }
-.jta:focus { border-color: #6B45D0; box-shadow: 0 0 0 2px rgba(107,69,208,0.12); }
+.jta:focus { border-color: var(--ink-brand); box-shadow: 0 0 0 2px rgba(8,27,68,0.12); }
 
 /* ═══════════════════════════════════════
    RECURSOS — Green palette (collections)
 ═══════════════════════════════════════ */
-#recursos { background: var(--pw-lt); border-top: 1px solid #B0C4FF; }
+#recursos { background: var(--pw-lt); border-top: 1px solid var(--border); }
 #recursos .eyebrow { color: var(--ac-blue); }
 .recursos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
 .recs-card { background: var(--bg); border: 1px solid var(--divider); border-radius: var(--r-card); padding: 20px 24px; box-shadow: var(--sh-card); transition: box-shadow var(--t), transform var(--t); }
@@ -498,18 +406,14 @@ section { padding: 96px 0; }
    CLOSING — Dark editorial
 ═══════════════════════════════════════ */
 #closing { background: var(--dk-sf); padding: 96px 32px; text-align: center; position: relative; overflow: hidden; }
-#closing::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.06;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 200px;
-}
+
 .cl-blob { display: none; }
 .cl-inner { max-width: 680px; margin: 0 auto; position: relative; z-index: 1; }
 .cl-inner blockquote { font-size: 22px; font-weight: 500; font-family: var(--font-display); line-height: 1.55; color: rgba(255,255,255,0.88); margin-bottom: 16px; }
 .cl-inner blockquote em { color: var(--pu-lt); font-style: normal; }
-.cl-inner > p { font-size: 16px; color: rgba(255,255,255,0.4); margin-bottom: 36px; }
+.cl-inner > p { font-size: 16px; color: var(--secundary-200); margin-bottom: 36px; }
 .cl-divider { width: 40px; height: 2px; background: rgba(255,255,255,0.12); margin: 48px auto 20px; border-radius: 2px; }
-.cl-byline { font-size: 12px; color: rgba(255,255,255,0.22); }
+.cl-byline { font-size: 12px; color: var(--secundary-200); }
 /* dark-section btn override */
 .btn-dk-primary {
   height: 44px; padding: 0 24px; background: #fff; color: var(--dk-sf); border: none;
@@ -520,7 +424,7 @@ section { padding: 96px 0; }
 .btn-dk-primary:hover { opacity: 0.88; }
 
 /* ─── FOOTER ─── */
-footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05); padding: 24px 32px; text-align: center; font-size: 12px; color: rgba(255,255,255,0.22); }
+footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05); padding: 24px 32px; text-align: center; font-size: 12px; color: var(--secundary-200); }
 
 /* ═══════════════════════════════════════
    ANTES DE EMPEZAR — Soft lavender editorial
@@ -534,7 +438,7 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
 .antes-headline {
   font-family: var(--font-display); font-size: clamp(28px, 4vw, 44px);
   font-weight: 700; letter-spacing: -0.025em; line-height: 1.12;
-  color: #1A2A5E; margin-bottom: 16px;
+  color: var(--ink-brand); margin-bottom: 16px;
 }
 .antes-sub {
   font-size: 16px; color: var(--text-sec); margin-bottom: 28px; line-height: 1.6;
@@ -544,8 +448,8 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
 }
 .sentir-tag {
   padding: 7px 16px; border-radius: 100px; font-size: 13px; font-weight: 500;
-  background: rgba(45,79,214,0.10); color: var(--ac-blue);
-  border: 1px solid rgba(45,79,214,0.22);
+  background: rgba(8,27,68,0.10); color: var(--ac-blue);
+  border: 1px solid rgba(8,27,68,0.22);
 }
 .truths-grid {
   display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 32px;
@@ -556,7 +460,7 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
 }
 .truth-num {
   font-family: var(--font-display); font-size: 34px; font-weight: 700;
-  color: rgba(45,79,214,0.28); line-height: 1; margin-bottom: 10px;
+  color: rgba(8,27,68,0.28); line-height: 1; margin-bottom: 10px;
 }
 .truth-card p { font-size: 14px; line-height: 1.65; color: var(--text-sec); }
 .truth-card p strong { color: var(--text); }
@@ -566,7 +470,7 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
 }
 
 /* ── UX for AI vs AI for UX comparison ── */
-.ux-ai-wrap { margin-top: 56px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.11); background: #1a3228; box-shadow: 0 8px 40px rgba(0,0,0,0.22); }
+.ux-ai-wrap { margin-top: 56px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.11); background: var(--primary); box-shadow: 0 8px 40px rgba(0,0,0,0.22); }
 .ux-ai-head { padding: 18px 28px; background: rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.11); }
 .ux-ai-head p { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gr-lt); }
 .ux-ai-cols { display: grid; grid-template-columns: 1fr 1fr; }
@@ -576,17 +480,17 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
   display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 600;
   letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 14px;
 }
-.badge-tool { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.11); }
+.badge-tool { background: rgba(255,255,255,0.08); color: var(--secundary-200); border: 1px solid rgba(255,255,255,0.11); }
 .badge-system { background: rgba(167,214,197,0.18); color: var(--gr-lt); border: 1px solid rgba(167,214,197,0.25); }
 .ux-ai-col h4 {
   font-family: var(--font-display); font-size: 19px; font-weight: 600;
   color: #fff; margin-bottom: 10px; letter-spacing: -0.01em;
 }
 .ux-ai-col:last-child h4 { color: var(--gr-lt); }
-.ux-ai-col > p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.65; margin-bottom: 16px; }
+.ux-ai-col > p { font-size: 13px; color: var(--secundary-200); line-height: 1.65; margin-bottom: 16px; }
 .ux-ai-list { list-style: none; padding: 0; }
 .ux-ai-list li {
-  font-size: 13px; color: rgba(255,255,255,0.58); padding: 5px 0 5px 18px;
+  font-size: 13px; color: var(--secundary-200); padding: 5px 0 5px 18px;
   position: relative; border-bottom: 1px solid rgba(255,255,255,0.10);
 }
 .ux-ai-list li:last-child { border-bottom: none; }
@@ -594,13 +498,13 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
 .ux-ai-callout {
   margin-top: 14px; padding: 11px 14px;
   background: rgba(255,255,255,0.06); border-radius: 8px;
-  font-size: 13px; color: rgba(255,255,255,0.65); font-weight: 500; line-height: 1.5;
+  font-size: 13px; color: var(--secundary-200); font-weight: 500; line-height: 1.5;
 }
 
 /* ═══════════════════════════════════════
    MÉTRICAS — Warm paper
 ═══════════════════════════════════════ */
-#metricas { background: #FFFBEA; border-top: 1px solid #F0E08A; border-bottom: 1px solid #F0E08A; }
+#metricas { background: var(--bg); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .mmet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 40px; }
 .mmet-card {
   background: #fff; border-radius: 14px; padding: 22px 24px;
@@ -620,38 +524,38 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
 .mmet-desc { font-size: 13px; color: var(--text-sec); line-height: 1.6; }
 .mmet-note {
   margin-top: 36px; padding: 18px 22px;
-  background: rgb(216, 255, 218); border-radius: 12px;
+  background: var(--tertiary-50); border-radius: 12px;
   color: var(--text-sec); line-height: 1.7;
 }
 .mmet-note strong { color: var(--ac-forest); }
 
 /* ── Qué te llevas ── */
-#llevate { background: #f0fbea; border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider); }
+#llevate { background: var(--bg); border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider); }
 .llevate-inner { max-width: 720px; margin: 0 auto; }
 .llevate-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
 .llevate-item {
   display: flex; align-items: flex-start; gap: 14px; padding: 14px 18px;
-  background: #fbfff6; border-radius: 10px; font-size: 14px; line-height: 1.6;
+  background: var(--surface); border-radius: 10px; font-size: 14px; line-height: 1.6;
   color: var(--text-sec); border: 1px solid rgba(0,0,0,0.04);
 }
 .llevate-check { font-size: 13px; font-weight: 700; color: var(--gr-md); flex-shrink: 0; margin-top: 2px; }
 
 /* ── Errores comunes ── */
-#errores { background: #f7f3ff; border-top: 1px solid rgba(122,103,248,0.12); border-bottom: 1px solid rgba(122,103,248,0.12); }
+#errores { background: var(--surface-sunken); border-top: 1px solid rgba(8,27,68,0.12); border-bottom: 1px solid rgba(8,27,68,0.12); }
 .errores-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 40px; }
 .error-card {
   background: var(--bg); border: 1px solid var(--divider); border-radius: var(--r-card);
-  padding: 22px 24px; box-shadow: var(--sh-card); border-left: 3px solid rgba(122,103,248,0.35);
+  padding: 22px 24px; box-shadow: var(--sh-card); border-left: 3px solid rgba(8,27,68,0.35);
 }
 .error-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pu-md); margin-bottom: 8px; }
 .error-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; color: var(--text); }
 .error-card p { font-size: 13px; line-height: 1.65; color: var(--text-sec); }
 .error-card p + p { margin-top: 6px; }
-.errores-callout { margin-top: 32px; padding: 16px 20px; background: rgba(122,103,248,0.06); border-radius: 12px; border-left: 3px solid var(--pu-md); font-size: 14px; color: var(--text-sec); line-height: 1.7; }
-.shift-callout { margin-top: 14px; padding: 12px 14px; background: rgba(58,85,237,0.07); border-radius: 8px; font-size: 13px; color: #3a55ed; line-height: 1.55; }
+.errores-callout { margin-top: 32px; padding: 16px 20px; background: rgba(8,27,68,0.06); border-radius: 12px; border-left: 3px solid var(--pu-md); font-size: 14px; color: var(--text-sec); line-height: 1.7; }
+.shift-callout { margin-top: 14px; padding: 12px 14px; background: rgba(8,27,68,0.07); border-radius: 8px; font-size: 13px; color: var(--ink-brand); line-height: 1.55; }
 
 /* ── Llévalo a un producto real ── */
-.llevalo-block { margin-top: 20px; padding: 14px 18px; background: rgba(122,103,248,0.05); border-radius: 10px; border-left: 3px solid var(--pu-lt); }
+.llevalo-block { margin-top: 20px; padding: 14px 18px; background: rgba(8,27,68,0.05); border-radius: 10px; border-left: 3px solid var(--pu-lt); }
 .llevalo-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pu-md); margin-bottom: 10px; }
 .llevalo-qs { display: flex; flex-direction: column; gap: 5px; }
 .llevalo-qs li { font-size: 13px; line-height: 1.6; color: var(--text-sec); padding-left: 16px; position: relative; }
@@ -671,7 +575,7 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
 .profundo-num { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-sm); margin-bottom: 6px; }
 .profundo-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; color: var(--text); }
 .profundo-card p { font-size: 13px; line-height: 1.65; color: var(--text-sec); }
-.profundo-callout { margin-top: 32px; padding: 16px 20px; font-size: 14px; line-height: 1.7; color: var(--text-sec); background: rgba(122,103,248,0.05); border-radius: 12px; border-left: 3px solid var(--pu-lt); }
+.profundo-callout { margin-top: 32px; padding: 16px 20px; font-size: 14px; line-height: 1.7; color: var(--text-sec); background: rgba(8,27,68,0.05); border-radius: 12px; border-left: 3px solid var(--pu-lt); }
 
 /* ─── RESPONSIVE ─── */
 @media (max-width: 768px) {
@@ -698,6 +602,7 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
   #antes { padding: 64px 24px; }
 }
 </style>
+<link rel="stylesheet" href="guide.css" />
 </head>
 <body>
 
@@ -713,31 +618,35 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
       <li><a href="#roadmap">Roadmap</a></li>
       <li><a href="#recursos">Recursos</a></li>
     </ul>
-    <button class="nav-cta" onclick="goTo('partida')">Empezar →</button>
-    <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menú">
+    <button class="nav-cta" onclick="goTo('antes')">Empezar →</button>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menú" aria-controls="navLinks" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
 </nav>
 
 <!-- ─── HERO — Purple ─── -->
-<section id="hero" class="grain">
-  <div class="h-blob h-blob-1"></div>
-  <div class="h-blob h-blob-2"></div>
-  <div class="h-blob h-blob-3"></div>
-
-  <!-- Purple mountain SVG background -->
-  <svg class="h-mountains" viewBox="0 0 1440 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-    <path d="M0 220 L0 140 Q180 60 360 120 Q540 180 720 90 Q900 0 1080 80 Q1260 160 1440 100 L1440 220 Z" fill="rgba(90,72,180,0.35)"/>
-    <path d="M0 220 L0 170 Q200 100 400 155 Q600 210 800 140 Q1000 70 1200 130 Q1320 165 1440 140 L1440 220 Z" fill="rgba(60,46,130,0.5)"/>
-  </svg>
-
-  <div class="hero-content">
-    <div class="h-eyebrow">Una guía para diseñadores UX</div>
-    <h1 class="h-h1">Tu Viaje hacia el<br/><span class="accent">AI Design</span></h1>
-    <p class="h-sub">Para diseñadores UX/UI que quieren ampliar su practica hacia el AI Design con claridad, criterio y una base profundamente humana.</p>
+<section id="hero" aria-labelledby="guide-title">
+  <div class="cover container">
+    <div class="cover-intro">
+      <img class="signature" src="brand/signature-cb.svg" alt="Carolina Barbosa" width="135" height="45">
+      <h1 id="guide-title">Tu viaje hacia el<br><span>AI Design</span></h1>
+      <p>Para diseñadores UX/UI que quieren ampliar su práctica hacia el AI Design con claridad, criterio y una base profundamente humana.</p>
+      <a class="cover-cta" href="#antes">Empezar la guía <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="contents">
+      <h2>En esta guía</h2>
+      <ol>
+        <li><a href="#partida"><span>Punto de partida</span></a></li>
+        <li><a href="#aidesign"><span>Qué es el AI Design</span></a></li>
+        <li><a href="#pilares"><span>Pilares del AI Design</span></a></li>
+        <li><a href="#metricas"><span>Métricas</span></a></li>
+        <li><a href="#roadmap"><span>Roadmap</span></a></li>
+        <li><a href="#reflexion"><span>Reflexión</span></a></li>
+        <li><a href="#recursos"><span>Recursos</span></a></li>
+      </ol>
+    </div>
   </div>
-  <div class="h-scroll"><div class="h-scroll-line"></div>scroll</div>
 </section>
 
 <!-- ─── ANTES DE EMPEZAR — Soft lavender editorial ─── -->
@@ -777,7 +686,7 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
   <div class="container">
     <div class="llevate-inner">
       <div class="reveal">
-        <div class="eyebrow eyebrow-pu">✦ Para que tengas claro a dónde vamos</div>
+        <div class="eyebrow eyebrow-pu">Para que tengas claro a dónde vamos</div>
         <h2 class="section-h2">Qué te llevas al terminar esta guía</h2>
         <p class="section-lead">Esta guía no busca que salgas sabiendo de todo. Busca que termines con más claridad, mejor criterio y una forma más sólida de mirar productos con AI.</p>
       </div>
@@ -795,13 +704,13 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
 <section id="partida">
   <div class="container">
     <div class="reveal">
-      <div class="eyebrow eyebrow-pu">📍 Sección 1</div>
+      <div class="eyebrow eyebrow-pu">Sección 1</div>
       <h2 class="section-h2">Donde Estoy Ahora</h2>
       <p class="section-lead">Antes de viajar, necesitas saber dónde estás. No para juzgarte, sino para honrar lo que ya sabes y entender qué te atrae hacia lo nuevo.<br>Este ejercicio sirve para algo importante: separar el ruido del interes genuino.</p>
     </div>
     <div class="partida-grid">
       <div class="qcard reveal d1">
-        <span class="qcard-icon">🎨</span>
+        <span class="qcard-icon"><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M200.77,53.89A103.27,103.27,0,0,0,128,24h-1.07A104,104,0,0,0,24,128c0,43,26.58,79.06,69.36,94.17A32,32,0,0,0,136,192a16,16,0,0,1,16-16h46.21a31.81,31.81,0,0,0,31.2-24.88,104.43,104.43,0,0,0,2.59-24A103.28,103.28,0,0,0,200.77,53.89Zm13,93.71A15.89,15.89,0,0,1,198.21,160H152a32,32,0,0,0-32,32,16,16,0,0,1-21.31,15.07C62.49,194.3,40,164,40,128a88,88,0,0,1,87.09-88h.9a88.35,88.35,0,0,1,88,87.25A88.86,88.86,0,0,1,213.81,147.6ZM140,76a12,12,0,1,1-12-12A12,12,0,0,1,140,76ZM96,100A12,12,0,1,1,84,88,12,12,0,0,1,96,100Zm0,56a12,12,0,1,1-12-12A12,12,0,0,1,96,156Zm88-56a12,12,0,1,1-12-12A12,12,0,0,1,184,100Z"/></svg></span>
         <div class="qcard-title">Mi Contexto como UX Designer</div>
         <ul class="qcard-items">
           <li>¿Cuántos años llevo diseñando?</li>
@@ -811,7 +720,7 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
         </ul>
       </div>
       <div class="qcard reveal d2">
-        <span class="qcard-icon">🤖</span>
+        <span class="qcard-icon"><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z"/></svg></span>
         <div class="qcard-title">Mi Relación Actual con AI</div>
         <ul class="qcard-items">
           <li>¿Cuándo usé AI por primera vez?</li>
@@ -821,7 +730,7 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
         </ul>
       </div>
       <div class="qcard reveal d3">
-        <span class="qcard-icon">⚡</span>
+        <span class="qcard-icon"><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg></span>
         <div class="qcard-title">Lo Que Ya Sé que Es Valioso</div>
         <ul class="qcard-items">
           <li>3 habilidades UX que llevaré a AI Design</li>
@@ -843,7 +752,7 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
 <section id="aidesign">
   <div class="container">
     <div class="reveal">
-      <div class="eyebrow eyebrow-bl">🎯 Sección 2</div>
+      <div class="eyebrow eyebrow-bl">Sección 2</div>
       <h2 class="section-h2">¿Qué es Realmente el AI Design?</h2>
       <p class="section-lead">La pregunta ya no es "¿dónde va el botón?" — es "¿qué puede hacer la máquina que el usuario no podría solo?"</p>
     </div>
@@ -914,7 +823,7 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
 <section id="shifts">
   <div class="container">
     <div class="reveal">
-      <div class="eyebrow eyebrow-vi">🔄 El Cambio de Rol</div>
+      <div class="eyebrow eyebrow-vi">El Cambio de Rol</div>
       <h2 class="section-h2">Los grandes cambios del diseñador</h2>
       <p class="section-lead">Diseñar con IA no es solo añadir un chatbot. Es replantear cómo piensas sobre tu propio trabajo.</p>
     </div>
@@ -977,7 +886,7 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
 <section id="pilares">
   <div class="container">
     <div class="reveal">
-      <div class="eyebrow eyebrow-pu">🧠 Sección 3</div>
+      <div class="eyebrow eyebrow-pu">Sección 3</div>
       <h2 class="section-h2">Los 6 Pilares del AI Designer</h2>
       <p class="section-lead">Todo lo que necesitas aprender, sin necesidad de escribir código. Cada pilar amplía tu intuición como diseñador/a.</p>
     </div>
@@ -1262,7 +1171,7 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
 <section id="metricas">
   <div class="container">
     <div class="reveal">
-      <div class="eyebrow eyebrow-pu">📊 Sección 4</div>
+      <div class="eyebrow eyebrow-pu">Sección 4</div>
       <h2 class="section-h2">Métricas en AI Design</h2>
       <p class="section-lead">En AI Design no solo medimos usabilidad. Medimos la calidad de la relación entre el humano y el sistema inteligente.</p>
     </div>
@@ -1271,47 +1180,47 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
     </div>
     <div class="mmet-grid">
       <div class="mmet-card reveal d2">
-        <div class="mmet-icon">✏️</div>
+        <div class="mmet-icon"><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM51.31,160,136,75.31,152.69,92,68,176.68ZM48,179.31,76.69,208H48Zm48,25.38L79.31,188,164,103.31,180.69,120Zm96-96L147.31,64l24-24L216,84.68Z"/></svg></div>
         <div class="mmet-name">Tasa de Corrección Humana</div>
         <p class="mmet-desc">¿Con qué frecuencia el usuario corrige o rechaza el output del sistema? Alta frecuencia indica falta de alineación.</p>
       </div>
       <div class="mmet-card reveal d3">
-        <div class="mmet-icon">💡</div>
+        <div class="mmet-icon"><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M176,232a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,232Zm40-128a87.55,87.55,0,0,1-33.64,69.21A16.24,16.24,0,0,0,176,186v6a16,16,0,0,1-16,16H96a16,16,0,0,1-16-16v-6a16,16,0,0,0-6.23-12.66A87.59,87.59,0,0,1,40,104.49C39.74,56.83,78.26,17.14,125.88,16A88,88,0,0,1,216,104Zm-16,0a72,72,0,0,0-73.74-72c-39,.92-70.47,33.39-70.26,72.39a71.65,71.65,0,0,0,27.64,56.3A32,32,0,0,1,96,186v6h64v-6a32.15,32.15,0,0,1,12.47-25.35A71.65,71.65,0,0,0,200,104Zm-16.11-9.34a57.6,57.6,0,0,0-46.56-46.55,8,8,0,0,0-2.66,15.78c16.57,2.79,30.63,16.85,33.44,33.45A8,8,0,0,0,176,104a9,9,0,0,0,1.35-.11A8,8,0,0,0,183.89,94.66Z"/></svg></div>
         <div class="mmet-name">Comprensión de la Explicación</div>
         <p class="mmet-desc">¿Entiende el usuario por qué el sistema tomó esa decisión? La explicabilidad es parte del diseño, no un extra.</p>
       </div>
       <div class="mmet-card reveal d1">
-        <div class="mmet-icon">🔄</div>
+        <div class="mmet-icon"><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48V96a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h28.69L182.06,73.37a79.56,79.56,0,0,0-56.13-23.43h-.45A79.52,79.52,0,0,0,69.59,72.71,8,8,0,0,1,58.41,61.27a96,96,0,0,1,135,.79L208,76.69V48a8,8,0,0,1,16,0ZM186.41,183.29a80,80,0,0,1-112.47-.66L59.31,168H88a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V179.31l14.63,14.63A95.43,95.43,0,0,0,130,222.06h.53a95.36,95.36,0,0,0,67.07-27.33,8,8,0,0,0-11.18-11.44Z"/></svg></div>
         <div class="mmet-name">Uso de Override Manual</div>
         <p class="mmet-desc">¿El usuario puede y elige tomar el control? El override sano indica que el sistema mantiene la agencia humana.</p>
       </div>
       <div class="mmet-card reveal d2">
-        <div class="mmet-icon">⚖️</div>
+        <div class="mmet-icon"><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M239.43,133l-32-80h0a8,8,0,0,0-9.16-4.84L136,62V40a8,8,0,0,0-16,0V65.58L54.26,80.19A8,8,0,0,0,48.57,85h0v.06L16.57,165a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32a7.92,7.92,0,0,0-.57-3L66.92,93.77,120,82V208H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16H136V78.42L187,67.1,160.57,133a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32A7.92,7.92,0,0,0,239.43,133ZM56,184c-7.53,0-22.76-3.61-23.93-14.64L56,109.54l23.93,59.82C78.76,180.39,63.53,184,56,184Zm144-32c-7.53,0-22.76-3.61-23.93-14.64L200,77.54l23.93,59.82C222.76,148.39,207.53,152,200,152Z"/></svg></div>
         <div class="mmet-name">Fricción vs. Control</div>
         <p class="mmet-desc">¿Reduce la fricción sin quitar el control? Automatización que elimina control genera desconfianza a largo plazo.</p>
       </div>
       <div class="mmet-card reveal d3">
-        <div class="mmet-icon">🛡️</div>
+        <div class="mmet-icon"><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.27,47,25.53a8,8,0,0,0,4.2,0c1-.26,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0Z"/></svg></div>
         <div class="mmet-name">Degradación Elegante</div>
         <p class="mmet-desc">Cuando el sistema falla o tiene baja confianza, ¿la experiencia sigue siendo útil y honesta con el usuario?</p>
       </div>
       <div class="mmet-card reveal d1">
-        <div class="mmet-icon">📈</div>
+        <div class="mmet-icon"><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M240,56v64a8,8,0,0,1-16,0V75.31l-82.34,82.35a8,8,0,0,1-11.32,0L96,123.31,29.66,189.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0L136,140.69,212.69,64H168a8,8,0,0,1,0-16h64A8,8,0,0,1,240,56Z"/></svg></div>
         <div class="mmet-name">Adopción real de la capacidad AI</div>
         <p class="mmet-desc">¿El usuario realmente usa esta capacidad o solo está visible pero ignorada? Una feature usada por el 3% no es un éxito, aunque esté bien diseñada.</p>
       </div>
       <div class="mmet-card reveal d2">
-        <div class="mmet-icon">⚡</div>
+        <div class="mmet-icon"><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg></div>
         <div class="mmet-name">Sobreconfianza</div>
         <p class="mmet-desc">¿El usuario acepta outputs sin revisarlos, incluso cuando debería cuestionarlos? Si la respuesta es sí, eso no siempre es éxito: también puede ser riesgo.</p>
       </div>
       <div class="mmet-card reveal d3">
-        <div class="mmet-icon">🔗</div>
+        <div class="mmet-icon"><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M240,88.23a54.43,54.43,0,0,1-16,37L189.25,160a54.27,54.27,0,0,1-38.63,16h-.05A54.63,54.63,0,0,1,96,119.84a8,8,0,0,1,16,.45A38.62,38.62,0,0,0,150.58,160h0a38.39,38.39,0,0,0,27.31-11.31l34.75-34.75a38.63,38.63,0,0,0-54.63-54.63l-11,11A8,8,0,0,1,135.7,59l11-11A54.65,54.65,0,0,1,224,48,54.86,54.86,0,0,1,240,88.23ZM109,185.66l-11,11A38.41,38.41,0,0,1,70.6,208h0a38.63,38.63,0,0,1-27.29-65.94L78,107.31A38.63,38.63,0,0,1,144,135.71a8,8,0,0,0,16,.45A54.86,54.86,0,0,0,144,96a54.65,54.65,0,0,0-77.27,0L32,130.75A54.62,54.62,0,0,0,70.56,224h0a54.28,54.28,0,0,0,38.64-16l11-11A8,8,0,0,0,109,185.66Z"/></svg></div>
         <div class="mmet-name">Dependencia excesiva</div>
         <p class="mmet-desc">¿La AI está ayudando a pensar mejor o está haciendo que la persona deje de evaluar por sí misma? Un buen sistema amplifica el criterio, no lo reemplaza.</p>
       </div>
       <div class="mmet-card reveal d1">
-        <div class="mmet-icon">🎯</div>
+        <div class="mmet-icon"><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></svg></div>
         <div class="mmet-name">Calibración de confianza</div>
         <p class="mmet-desc">¿El usuario confía demasiado, demasiado poco, o en la medida correcta según la calidad real del sistema? Una métrica "positiva" puede ocultar un problema si no se interpreta con criterio.</p>
       </div>
@@ -1325,13 +1234,11 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
   <div class="rm-blob rm-blob-2"></div>
 
   <!-- Blue mountain shapes -->
-  <svg style="position:absolute;bottom:0;left:0;right:0;pointer-events:none;z-index:1;" viewBox="0 0 1440 180" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-    <path d="M0 180 L0 120 Q240 40 480 100 Q720 160 960 70 Q1200 0 1440 60 L1440 180 Z" fill="rgba(10,40,25,0.55)"/>
-  </svg>
+  
 
   <div class="container" style="position:relative;z-index:2;">
     <div class="reveal">
-      <div class="eyebrow">🗺️ Sección 5</div>
+      <div class="eyebrow">Sección 5</div>
       <h2 class="section-h2">Mi Camino de Aprendizaje</h2>
       <p class="section-lead">No es un roadmap fijo. Es un menú de opciones. Tomas lo que tiene sentido para ti, a tu ritmo, en tu momento.</p>
     </div>
@@ -1391,13 +1298,13 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
 <section id="reflexion">
   <div class="container">
     <div class="reveal">
-      <div class="eyebrow" style="color:var(--pu-md)">💭 Sección 6</div>
+      <div class="eyebrow" style="color:var(--pu-md)">Sección 6</div>
       <h2 class="section-h2">Reflexión Continua</h2>
       <p class="section-lead">Reflexión no es evaluación. Es simplemente parar, observar, aprender. Semanal o mensual — tú decides la frecuencia.</p>
     </div>
     <div class="refl-grid">
       <div class="rcard reveal d1">
-        <span class="rcard-icon">🧠</span>
+        <span class="rcard-icon"><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M248,124a56.11,56.11,0,0,0-32-50.61V72a48,48,0,0,0-88-26.49A48,48,0,0,0,40,72v1.39a56,56,0,0,0,0,101.2V176a48,48,0,0,0,88,26.49A48,48,0,0,0,216,176v-1.41A56.09,56.09,0,0,0,248,124ZM88,208a32,32,0,0,1-31.81-28.56A55.87,55.87,0,0,0,64,180h8a8,8,0,0,0,0-16H64A40,40,0,0,1,50.67,86.27,8,8,0,0,0,56,78.73V72a32,32,0,0,1,64,0v68.26A47.8,47.8,0,0,0,88,128a8,8,0,0,0,0,16,32,32,0,0,1,0,64Zm104-44h-8a8,8,0,0,0,0,16h8a55.87,55.87,0,0,0,7.81-.56A32,32,0,1,1,168,144a8,8,0,0,0,0-16,47.8,47.8,0,0,0-32,12.26V72a32,32,0,0,1,64,0v6.73a8,8,0,0,0,5.33,7.54A40,40,0,0,1,192,164Zm16-52a8,8,0,0,1-8,8h-4a36,36,0,0,1-36-36V80a8,8,0,0,1,16,0v4a20,20,0,0,0,20,20h4A8,8,0,0,1,208,112ZM60,120H56a8,8,0,0,1,0-16h4A20,20,0,0,0,80,84V80a8,8,0,0,1,16,0v4A36,36,0,0,1,60,120Z"/></svg></span>
         <h3>Sobre Tu Mentalidad</h3>
         <ul class="rcard-qs">
           <li>¿Cómo está cambiando mi forma de ver el diseño?</li>
@@ -1406,7 +1313,7 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
         </ul>
       </div>
       <div class="rcard reveal d2">
-        <span class="rcard-icon">🔨</span>
+        <span class="rcard-icon"><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M251.34,112,183.88,44.08a96.1,96.1,0,0,0-135.77,0l-.09.09L34.25,58.4A8,8,0,0,0,45.74,69.53L59.47,55.35a79.92,79.92,0,0,1,18.71-13.9L124.68,88l-96,96a16,16,0,0,0,0,22.63l20.69,20.69a16,16,0,0,0,22.63,0l96-96,14.34,14.34h0L200,163.3a16,16,0,0,0,22.63,0l28.69-28.69A16,16,0,0,0,251.34,112ZM60.68,216,40,195.31l68-68L128.68,148ZM162.34,114.32,140,136.67,119.31,116l22.35-22.35a8,8,0,0,0,0-11.32L94.32,35a80,80,0,0,1,78.23,20.41l44.22,44.51L188,128.66l-14.34-14.34A8,8,0,0,0,162.34,114.32Zm49,37.66-12-12L228,111.25l12,12Z"/></svg></span>
         <h3>Sobre Tus Proyectos</h3>
         <ul class="rcard-qs">
           <li>¿Qué fue lo más desafiante de este período?</li>
@@ -1415,7 +1322,7 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
         </ul>
       </div>
       <div class="rcard reveal d3">
-        <span class="rcard-icon">⚖️</span>
+        <span class="rcard-icon"><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M239.43,133l-32-80h0a8,8,0,0,0-9.16-4.84L136,62V40a8,8,0,0,0-16,0V65.58L54.26,80.19A8,8,0,0,0,48.57,85h0v.06L16.57,165a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32a7.92,7.92,0,0,0-.57-3L66.92,93.77,120,82V208H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16H136V78.42L187,67.1,160.57,133a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32A7.92,7.92,0,0,0,239.43,133ZM56,184c-7.53,0-22.76-3.61-23.93-14.64L56,109.54l23.93,59.82C78.76,180.39,63.53,184,56,184Zm144-32c-7.53,0-22.76-3.61-23.93-14.64L200,77.54l23.93,59.82C222.76,148.39,207.53,152,200,152Z"/></svg></span>
         <h3>Sobre Ética y Aplicación</h3>
         <ul class="rcard-qs">
           <li>¿Qué grupo podría verse perjudicado por lo que diseñé?</li>
@@ -1432,7 +1339,7 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
 <section id="errores">
   <div class="container">
     <div class="reveal">
-      <div class="eyebrow" style="color:var(--pu-md)">⚠ Antes de continuar</div>
+      <div class="eyebrow" style="color:var(--pu-md)">Antes de continuar</div>
       <h2 class="section-h2">Errores comunes al diseñar con AI</h2>
       <p class="section-lead">Diseñar con AI no es solo sumar una capacidad nueva. También implica evitar decisiones que parecen modernas, pero empeoran la experiencia, la confianza o el control.</p>
     </div>
@@ -1482,7 +1389,7 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
 <section id="profundo">
   <div class="container">
     <div class="reveal">
-      <div class="eyebrow eyebrow-pu">★ Para ir más lejos</div>
+      <div class="eyebrow eyebrow-pu">Para ir más lejos</div>
       <h2 class="section-h2">Más profundo: conceptos clave para seguir creciendo</h2>
       <p class="section-lead">Cuando ya entiendes la base, empiezan a aparecer conceptos que ayudan a diseñar mejor sistemas más complejos. No necesitas dominarlos técnicamente desde el primer día, pero sí te conviene reconocerlos y entender por qué importan.</p>
     </div>
@@ -1533,56 +1440,56 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
 <section id="recursos">
   <div class="container">
     <div class="reveal">
-      <div class="eyebrow">📚 Sección 7</div>
+      <div class="eyebrow">Sección 7</div>
       <h2 class="section-h2">Nuevos Patrones de UI con AI</h2>
       <p class="section-lead">Lo que toca aprender ahora son los patrones. Cómo se diseñan interfaces que integran inteligencia de verdad. Estas son las mejores referencias.</p>
     </div>
     <div class="recursos-grid">
       <div class="recs-card reveal d1">
         <div class="recs-cat">Biblioteca de Patrones</div>
-        <h3>🔍 Shape of AI</h3>
+        <h3><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg> Shape of AI</h3>
         <ul class="recs-items">
           <li><a href="https://www.shapeof.ai/" target="_blank" rel="noopener">shapeof.ai</a><span class="rmeta">Patrones de interfaces conversacionales y AI</span></li>
         </ul>
       </div>
       <div class="recs-card reveal d2">
         <div class="recs-cat">Galería de Patrones</div>
-        <h3>🧠 Aiverse Design Patterns</h3>
+        <h3><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M248,124a56.11,56.11,0,0,0-32-50.61V72a48,48,0,0,0-88-26.49A48,48,0,0,0,40,72v1.39a56,56,0,0,0,0,101.2V176a48,48,0,0,0,88,26.49A48,48,0,0,0,216,176v-1.41A56.09,56.09,0,0,0,248,124ZM88,208a32,32,0,0,1-31.81-28.56A55.87,55.87,0,0,0,64,180h8a8,8,0,0,0,0-16H64A40,40,0,0,1,50.67,86.27,8,8,0,0,0,56,78.73V72a32,32,0,0,1,64,0v68.26A47.8,47.8,0,0,0,88,128a8,8,0,0,0,0,16,32,32,0,0,1,0,64Zm104-44h-8a8,8,0,0,0,0,16h8a55.87,55.87,0,0,0,7.81-.56A32,32,0,1,1,168,144a8,8,0,0,0,0-16,47.8,47.8,0,0,0-32,12.26V72a32,32,0,0,1,64,0v6.73a8,8,0,0,0,5.33,7.54A40,40,0,0,1,192,164Zm16-52a8,8,0,0,1-8,8h-4a36,36,0,0,1-36-36V80a8,8,0,0,1,16,0v4a20,20,0,0,0,20,20h4A8,8,0,0,1,208,112ZM60,120H56a8,8,0,0,1,0-16h4A20,20,0,0,0,80,84V80a8,8,0,0,1,16,0v4A36,36,0,0,1,60,120Z"/></svg> Aiverse Design Patterns</h3>
         <ul class="recs-items">
           <li><a href="https://www.aiverse.design/browse" target="_blank" rel="noopener">aiverse.design</a><span class="rmeta">Explorar patrones de diseño para AI</span></li>
         </ul>
       </div>
       <div class="recs-card reveal d3">
         <div class="recs-cat">Referencia de Patrones</div>
-        <h3>🎯 AI UX Patterns</h3>
+        <h3><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></svg> AI UX Patterns</h3>
         <ul class="recs-items">
           <li><a href="https://www.aiuxpatterns.com/" target="_blank" rel="noopener">aiuxpatterns.com</a><span class="rmeta">Catálogo de patrones UX específicos para AI</span></li>
         </ul>
       </div>
       <div class="recs-card reveal d1">
         <div class="recs-cat">Patrones con React</div>
-        <h3>🎨 AI UI Patterns</h3>
+        <h3><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M200.77,53.89A103.27,103.27,0,0,0,128,24h-1.07A104,104,0,0,0,24,128c0,43,26.58,79.06,69.36,94.17A32,32,0,0,0,136,192a16,16,0,0,1,16-16h46.21a31.81,31.81,0,0,0,31.2-24.88,104.43,104.43,0,0,0,2.59-24A103.28,103.28,0,0,0,200.77,53.89Zm13,93.71A15.89,15.89,0,0,1,198.21,160H152a32,32,0,0,0-32,32,16,16,0,0,1-21.31,15.07C62.49,194.3,40,164,40,128a88,88,0,0,1,87.09-88h.9a88.35,88.35,0,0,1,88,87.25A88.86,88.86,0,0,1,213.81,147.6ZM140,76a12,12,0,1,1-12-12A12,12,0,0,1,140,76ZM96,100A12,12,0,1,1,84,88,12,12,0,0,1,96,100Zm0,56a12,12,0,1,1-12-12A12,12,0,0,1,96,156Zm88-56a12,12,0,1,1-12-12A12,12,0,0,1,184,100Z"/></svg> AI UI Patterns</h3>
         <ul class="recs-items">
           <li><a href="https://www.patterns.dev/react/ai-ui-patterns/" target="_blank" rel="noopener">patterns.dev</a><span class="rmeta">Implementación de patrones AI en React</span></li>
         </ul>
       </div>
       <div class="recs-card reveal d2">
         <div class="recs-cat">Herramienta AI</div>
-        <h3>💡 UXPilot AI</h3>
+        <h3><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M176,232a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,232Zm40-128a87.55,87.55,0,0,1-33.64,69.21A16.24,16.24,0,0,0,176,186v6a16,16,0,0,1-16,16H96a16,16,0,0,1-16-16v-6a16,16,0,0,0-6.23-12.66A87.59,87.59,0,0,1,40,104.49C39.74,56.83,78.26,17.14,125.88,16A88,88,0,0,1,216,104Zm-16,0a72,72,0,0,0-73.74-72c-39,.92-70.47,33.39-70.26,72.39a71.65,71.65,0,0,0,27.64,56.3A32,32,0,0,1,96,186v6h64v-6a32.15,32.15,0,0,1,12.47-25.35A71.65,71.65,0,0,0,200,104Zm-16.11-9.34a57.6,57.6,0,0,0-46.56-46.55,8,8,0,0,0-2.66,15.78c16.57,2.79,30.63,16.85,33.44,33.45A8,8,0,0,0,176,104a9,9,0,0,0,1.35-.11A8,8,0,0,0,183.89,94.66Z"/></svg> UXPilot AI</h3>
         <ul class="recs-items">
           <li><a href="https://uxpilot.ai/es" target="_blank" rel="noopener">uxpilot.ai</a><span class="rmeta">Genera y analiza interfaces con AI</span></li>
         </ul>
       </div>
       <div class="recs-card reveal d3">
         <div class="recs-cat">Framework de Diseño</div>
-        <h3>🤖 Agentic Path Design</h3>
+        <h3><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z"/></svg> Agentic Path Design</h3>
         <ul class="recs-items">
           <li><a href="https://www.agenticpathdesign.com/" target="_blank" rel="noopener">agenticpathdesign.com</a><span class="rmeta">Diseño para sistemas agénticos</span></li>
         </ul>
       </div>
       <div class="recs-card reveal d1">
         <div class="recs-cat">Artículo · 2025</div>
-        <h3>🛠 Smashing Magazine</h3>
+        <h3><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z"/></svg> Smashing Magazine</h3>
         <ul class="recs-items">
           <li><a href="https://www.smashingmagazine.com/2025/07/design-patterns-ai-interfaces/" target="_blank" rel="noopener">Design Patterns for AI Interfaces</a><span class="rmeta">Lectura recomendada · smashingmagazine.com</span></li>
         </ul>
@@ -1604,7 +1511,7 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
       Sera quien <em>mantenga la profundidad humana</em> de un buen diseño de UX mientras aprende a trabajar con sistemas mas vivos, mas adaptativos y mas complejos.
     </blockquote>
     
-    <button class="btn-dk-primary" onclick="goTo('partida')">
+    <button class="btn-dk-primary" onclick="goTo('antes')">
       Comenzar desde el principio
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
     </button>
@@ -1614,13 +1521,18 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
 </section>
 
 <footer>
-  <p>Creado por <a href="https://instagram.com/carobarbosa_ux" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.45);text-decoration:none;transition:color 0.18s ease;" onmouseover="this.style.color='rgba(201,184,255,0.8)'" onmouseout="this.style.color='rgba(255,255,255,0.45)'">@carobarbosa_ux</a> &nbsp;·&nbsp; 2026</p>
+  <p>Creado por <a href="https://instagram.com/carobarbosa_ux" target="_blank" rel="noopener">@carobarbosa_ux</a> &nbsp;·&nbsp; 2026</p>
 </footer>
 
 <script>
 // ── Helpers ──
 function goTo(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
-function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+function toggleMenu() { const open = document.getElementById('navLinks').classList.toggle('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded', String(open)); }
+
+document.getElementById('navLinks').addEventListener('click', event => {
+  if (event.target.closest('a') && event.currentTarget.classList.contains('open')) toggleMenu();
+});
 
 // ── Reveal ──
 const obs = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) x.target.classList.add('visible'); }), { threshold: 0.1 });

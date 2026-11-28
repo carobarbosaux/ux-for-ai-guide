@@ -1,0 +1,200 @@
+/* Carolina Barbosa — generated from tokens.json (no editar a mano) */
+@font-face { font-family: "Space Grotesk"; src: url("./fonts/space-grotesk-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("./fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("./fonts/space-grotesk-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("./fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("./fonts/poppins-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("./fonts/poppins-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("./fonts/poppins-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Pixelify Sans"; src: url("./fonts/pixelify-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+:root, [data-theme="light"] {
+  --primary-50: #edf0f6;
+  --primary-100: #a8bce7;
+  --primary-200: #7e94c4;
+  --primary-300: #6e87be;
+  --primary-400: #536ca2;
+  --primary-500: #3d5487;
+  --primary-600: #2c406e;
+  --primary-700: #081b44;
+  --primary-800: #213052;
+  --primary-900: #06122d;
+  --secundary-50: #f0f8ff;
+  --secundary-100: #e4eefc;
+  --secundary-200: #d1e1fa;
+  --secundary-300: #cbdafb;
+  --secundary-400: #b2c7f6;
+  --secundary-500: #abbde4;
+  --secundary-600: #91a6d2;
+  --secundary-700: #7388b5;
+  --secundary-800: #4f6595;
+  --secundary-900: #2e3e5f;
+  --tertiary-50: #e5eddc;
+  --tertiary-100: #c6dead;
+  --tertiary-200: #caeaa7;
+  --tertiary-300: #b9e38c;
+  --tertiary-400: #95c165;
+  --tertiary-500: #6a943d;
+  --tertiary-600: #4d7027;
+  --tertiary-700: #3d5742;
+  --tertiary-800: #314535;
+  --tertiary-900: #1f2620;
+  --support-50: #fefaee;
+  --support-100: #fdf0cb;
+  --support-200: #fbe8b2;
+  --support-300: #fade8f;
+  --support-400: #f9d879;
+  --support-500: #f7ce58;
+  --support-600: #e1bb50;
+  --support-700: #af923e;
+  --support-800: #887130;
+  --support-900: #685725;
+  --accent-50: #fff2eb;
+  --accent-100: #ffd6c0;
+  --accent-200: #ffc2a1;
+  --accent-300: #ffa676;
+  --accent-400: #ff955c;
+  --accent-500: #ff7a33;
+  --accent-600: #e86f2e;
+  --accent-700: #b55724;
+  --accent-800: #8c431c;
+  --accent-900: #6b3315;
+  --black-50: #e9e9e9;
+  --black-100: #bababb;
+  --black-200: #99989a;
+  --black-300: #6b6a6c;
+  --black-400: #4e4d4f;
+  --black-500: #222023;
+  --black-600: #1f1d20;
+  --black-700: #181719;
+  --black-800: #131213;
+  --black-900: #0e0d0f;
+  --white-50: #fffffd;
+  --white-100: #fffdfa;
+  --white-200: #fffdf7;
+  --white-300: #fefcf4;
+  --white-400: #fefbf1;
+  --white-500: #fefaee;
+  --white-600: #e7e4d9;
+  --white-700: #b4b2a9;
+  --white-800: #8c8a83;
+  --white-900: #6b6964;
+  --bg: var(--white-100);
+  --surface: var(--white-50);
+  --surface-sunken: var(--white-400);
+  --surface-brand: var(--primary-50);
+  --ink: var(--black-500);
+  --ink-muted: var(--black-300);
+  --ink-brand: var(--primary-700);
+  --ink-accent: var(--accent-700);
+  --border: var(--white-600);
+  --border-strong: var(--black-300);
+  --primary: var(--primary-700);
+  --primary-hover: var(--primary-900);
+  --on-primary: var(--white-50);
+  --cta-green: var(--tertiary-700);
+  --cta-green-hover: var(--tertiary-800);
+  --on-cta-green: var(--white-50);
+  --cta-yellow: var(--support-500);
+  --cta-yellow-hover: var(--support-600);
+  --on-cta-yellow: var(--black-500);
+  --accent: var(--accent-500);
+  --accent-soft: var(--accent-50);
+  --accent-strong: var(--accent-800);
+  --brand-soft: var(--secundary-100);
+  --on-brand-soft: var(--primary-700);
+  --tertiary-soft: var(--tertiary-100);
+  --on-tertiary-soft: var(--tertiary-700);
+  --support-soft: var(--support-100);
+  --on-support-soft: var(--support-900);
+  --focus-ring: var(--accent-700);
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-60: 60px;
+  --space-120: 120px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 30px;
+  --radius-xl: 80px;
+  --radius-pill: 200px;
+  --shadow-card: 0px 4.58px 4px 0px rgba(0, 0, 0, 0.25);
+  --shadow-hairline: 0px 0.6px 2px 0px rgba(112, 112, 112, 0.58);
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: Poppins, system-ui, sans-serif;
+  --font-pixel: "Pixelify Sans", ui-monospace, monospace;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: var(--black-800);
+  --surface: var(--black-600);
+  --surface-sunken: var(--black-700);
+  --surface-brand: var(--primary-800);
+  --ink: var(--white-200);
+  --ink-muted: var(--black-100);
+  --ink-brand: var(--primary-100);
+  --ink-accent: var(--accent-300);
+  --border: var(--black-400);
+  --primary: var(--primary-100);
+  --primary-hover: var(--primary-200);
+  --on-primary: var(--primary-900);
+  --accent: var(--accent-400);
+  --accent-soft: var(--accent-900);
+  --accent-strong: var(--accent-300);
+  --brand-soft: var(--primary-800);
+  --on-brand-soft: var(--secundary-100);
+  --tertiary-soft: var(--tertiary-800);
+  --on-tertiary-soft: var(--tertiary-100);
+  --support-soft: var(--support-900);
+  --on-support-soft: var(--support-100);
+  --focus-ring: var(--accent-400);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: var(--black-800);
+    --surface: var(--black-600);
+    --surface-sunken: var(--black-700);
+    --surface-brand: var(--primary-800);
+    --ink: var(--white-200);
+    --ink-muted: var(--black-100);
+    --ink-brand: var(--primary-100);
+    --ink-accent: var(--accent-300);
+    --border: var(--black-400);
+    --primary: var(--primary-100);
+    --primary-hover: var(--primary-200);
+    --on-primary: var(--primary-900);
+    --accent: var(--accent-400);
+    --accent-soft: var(--accent-900);
+    --accent-strong: var(--accent-300);
+    --brand-soft: var(--primary-800);
+    --on-brand-soft: var(--secundary-100);
+    --tertiary-soft: var(--tertiary-800);
+    --on-tertiary-soft: var(--tertiary-100);
+    --support-soft: var(--support-900);
+    --on-support-soft: var(--support-100);
+    --focus-ring: var(--accent-400);
+  }
+}
+
+.t-display { font-family: var(--font-display); font-size: 56px; line-height: 1.1; font-weight: 600; letter-spacing: -1.5px; }
+.t-heading-lg { font-family: var(--font-display); font-size: 32px; line-height: 1.3; font-weight: 600; letter-spacing: -0.5px; }
+.t-heading-md { font-family: var(--font-display); font-size: 28px; line-height: 1.3; font-weight: 500; letter-spacing: -0.5px; }
+.t-heading-sm { font-family: var(--font-display); font-size: 22px; line-height: 1.5; font-weight: 500; letter-spacing: 0px; }
+.t-title { font-family: var(--font-display); font-size: 18px; line-height: 0.9; font-weight: 600; letter-spacing: -0.1px; }
+.t-label { font-family: var(--font-display); font-size: 14px; line-height: 1.5; font-weight: 500; }
+.t-label-sm { font-family: var(--font-display); font-size: 12px; line-height: 1.5; font-weight: 400; }
+.t-body-lg { font-family: var(--font-sans); font-size: 18px; line-height: 1.5; font-weight: 400; }
+.t-lead { font-family: var(--font-sans); font-size: 18px; line-height: 1.5; font-weight: 500; }
+.t-body { font-family: var(--font-sans); font-size: 14px; line-height: 1.6; font-weight: 400; }
+.t-caption { font-family: var(--font-sans); font-size: 12px; line-height: 1.5; font-weight: 400; }
+.t-micro { font-family: var(--font-sans); font-size: 11px; line-height: 1.5; font-weight: 500; }
+.t-pixel-xl { font-family: var(--font-pixel); font-size: 61px; line-height: 1.2; font-weight: 400; }
+.t-pixel-lg { font-family: var(--font-pixel); font-size: 32px; line-height: 1.2; font-weight: 400; }

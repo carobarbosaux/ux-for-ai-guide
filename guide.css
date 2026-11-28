@@ -1,0 +1,63 @@
+/* Composición editorial de la guía sobre los tokens CB. */
+html { scroll-padding-top: 76px; }
+body { -webkit-font-smoothing: antialiased; }
+::selection { background: var(--brand-soft); color: var(--on-brand-soft); }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+nav { background: var(--bg); backdrop-filter: none; }
+.nav-logo, .contents h2, h3, h4 { font-family: var(--font-display); }
+.nav-logo { font-size: 18px; color: var(--ink-brand); }
+.nav-logo span { color: var(--ink-accent); }
+.nav-links a.active, .nav-links a:hover { background: var(--brand-soft); }
+.nav-cta, .cover-cta { background: var(--cta-green); color: var(--on-cta-green); }
+.nav-cta:hover, .cover-cta:hover { background: var(--cta-green-hover); opacity: 1; }
+#hero {
+  margin-top: 60px; padding: clamp(48px, 7vw, 96px) 0;
+  border-bottom: 1px solid var(--border); background-color: var(--bg);
+  background-image: linear-gradient(to right, var(--border) 1px, transparent 1px),
+                    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.cover { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(250px, .8fr); align-items: center; gap: clamp(40px, 8vw, 112px); }
+.signature { display: block; object-fit: contain; margin-bottom: 26px; }
+.cover h1 { font: 600 clamp(40px, 5vw, 68px)/1.02 var(--font-display); letter-spacing: -.04em; color: var(--ink-brand); }
+.cover h1 span::before { content: '>'; color: var(--ink-accent); font-family: var(--font-pixel); margin-right: .12em; }
+.cover-intro p { margin: 22px 0 26px; max-width: 48ch; line-height: 1.7; }
+.cover-cta { display: inline-flex; align-items: center; gap: 16px; padding: 12px 20px; border-radius: var(--radius-sm); font-weight: 600; text-decoration: none; }
+.contents { background: var(--surface); border: 1px solid var(--border); padding: 20px 24px 12px; border-radius: var(--radius-md); }
+.contents h2 { font-size: 20px; margin-bottom: 10px; }
+.contents ol { list-style: none; counter-reset: chapter; }
+.contents li { counter-increment: chapter; border-top: 1px solid var(--border); }
+.contents a { display: flex; align-items: center; gap: 16px; min-height: 44px; color: var(--ink-brand); font-size: 14px; text-decoration: none; }
+.contents a::before { content: counter(chapter, decimal-leading-zero); font: 12px var(--font-mono); color: var(--ink-muted); }
+.contents a::after { content: '↗'; margin-left: auto; }
+.contents a:hover span, .contents a:focus-visible span { text-decoration: underline; text-underline-offset: 3px; }
+#antes { background: var(--surface); }
+.antes-inner { max-width: 900px; }
+.antes-headline, .section-h2 { color: var(--ink-brand); text-wrap: balance; }
+.section-h2 { font-size: clamp(25px, 3vw, 36px); line-height: 1.2; }
+.section-lead { max-width: 66ch; }
+.eyebrow, .antes-kicker, .truth-num, .mcard-num, .shift-num, .profundo-num, .pnum { font-family: var(--font-mono); }
+.truth-num, .mcard-num, .shift-num { color: var(--ink-muted); font-size: 18px; }
+.antes-callout { color: var(--ink-brand); opacity: 1; }
+.sentir-tag { background: var(--brand-soft); border-color: var(--border); }
+.sentir-tag:nth-child(3n+2) { background: var(--tertiary-soft); color: var(--on-tertiary-soft); }
+.sentir-tag:nth-child(3n) { background: var(--support-soft); color: var(--on-support-soft); }
+.truth-card, .mmet-card, .qcard, .rcard, .profundo-card, .shift-card, .mcard, .error-card, .recs-card { background: var(--surface); border: 1px solid var(--border); box-shadow: none; }
+.ph { display: inline-block; width: 1.25em; height: 1.25em; vertical-align: -.2em; }
+.mmet-icon, .qcard-icon, .rcard-icon { color: var(--ink-brand); background: var(--brand-soft); }
+.jta { border-color: var(--border-strong); }
+.pilar-tab.active { background: var(--primary); color: var(--on-primary); }
+footer, footer a { color: var(--secundary-200); }
+.reveal { opacity: 1; transform: none; }
+@media (max-width: 768px) {
+  .cover { grid-template-columns: 1fr; gap: 32px; }
+  .cover h1 { font-size: clamp(38px, 8vw, 50px); }
+  .nav-hamburger { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+  .nav-links.open a { display: block; padding: 12px; }
+  .nav-inner { padding-inline: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+}
+.pilar-tab.active .tab-n { color: var(--secundary-200); }
