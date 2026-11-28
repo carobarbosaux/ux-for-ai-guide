@@ -183,3 +183,7 @@ section:target .eyebrow::before {
 #portafolio,.pcard > p { color:var(--on-primary) } #portafolio li { margin-block:10px }
 
 .errores-grid { grid-template-columns:repeat(2,minmax(0,1fr)) } @media(max-width:640px) { .errores-grid { grid-template-columns:1fr } }
+
+.changes { padding-block:24px } .changes summary { cursor:pointer } .changes li { margin-block:8px } #recursos .recursos-grid { margin:16px 0 32px }
+
+#recursos .recs-card h4 { font-size:1rem; line-height:1.4 } #recursos .rmeta { color:var(--ink-muted) }
