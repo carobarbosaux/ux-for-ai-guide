@@ -107,11 +107,14 @@ section { padding: 96px 0; }
 .section-h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 700; font-family: var(--font-display); letter-spacing: -0.01em; margin-bottom: 10px; }
 .section-lead { font-size: 16px; color: var(--text-sec); max-width: 600px; margin-bottom: 48px; line-height: 1.65; }
 
-/* Reveal */
-.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
-.reveal.visible { opacity: 1; transform: none; }
-.d1 { transition-delay: 0.07s; } .d2 { transition-delay: 0.14s; }
-.d3 { transition-delay: 0.21s; } .d4 { transition-delay: 0.28s; }
+/* El contenido es legible incluso antes de inicializar el observador. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal.visible { animation: enter-reading 260ms cubic-bezier(.16, 1, .3, 1); }
+}
+@keyframes enter-reading {
+  from { opacity: .72; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
 
 /* Card base */
 .card {
@@ -119,7 +122,6 @@ section { padding: 96px 0; }
   border-radius: var(--r-card); padding: 24px; box-shadow: var(--sh-card);
   transition: box-shadow var(--t), transform var(--t);
 }
-.card:hover { box-shadow: var(--sh-hover); transform: translateY(-2px); }
 
 /* Buttons */
 .btn-primary {
@@ -188,7 +190,6 @@ section { padding: 96px 0; }
   background: var(--bg); border: 1px solid var(--divider); border-radius: var(--r-card);
   padding: 24px; box-shadow: var(--sh-card); transition: box-shadow var(--t), transform var(--t);
 }
-.qcard:hover { box-shadow: var(--sh-hover); transform: translateY(-2px); }
 .qcard-icon { font-size: 24px; margin-bottom: 14px; display: block; }
 .qcard-title { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
 .qcard-items li {
@@ -218,7 +219,6 @@ section { padding: 96px 0; }
   background: var(--bg); border: 1px solid var(--divider); border-radius: var(--r-card);
   padding: 24px; box-shadow: var(--sh-card); transition: box-shadow var(--t), transform var(--t);
 }
-.mcard:hover { box-shadow: var(--sh-hover); transform: translateY(-2px); }
 .mcard-num { font-size: 36px; font-weight: 700; font-family: var(--font-display); color: var(--divider); line-height: 1; margin-bottom: 12px; letter-spacing: -0.03em; }
 .mcard-arrow { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 13px; font-weight: 500; }
 .ms-from { color: var(--text-sm); }
@@ -250,7 +250,6 @@ section { padding: 96px 0; }
   background: var(--bg); border: 1px solid var(--divider); border-radius: var(--r-card);
   padding: 24px; box-shadow: var(--sh-card); transition: box-shadow var(--t), transform var(--t);
 }
-.shift-card:hover { box-shadow: var(--sh-hover); transform: translateY(-2px); }
 .shift-num { font-size: 36px; font-weight: 700; font-family: var(--font-display); color: var(--divider); line-height: 1; margin-bottom: 12px; letter-spacing: -0.03em; }
 .shift-arrow { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 13px; font-weight: 500; flex-wrap: wrap; }
 .sh-from { color: var(--text-sm); }
@@ -314,7 +313,6 @@ section { padding: 96px 0; }
 .next-step li::before { content: '→'; position: absolute; left: 0; color: var(--text-sm); }
 .panel-right { display: flex; flex-direction: column; gap: 12px; }
 .ccard { background: var(--bg); border: 1px solid var(--divider); border-radius: var(--r-card); padding: 16px 20px; box-shadow: var(--sh-card); transition: box-shadow var(--t); }
-.ccard:hover { box-shadow: var(--sh-hover); }
 .ctag { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-sm); margin-bottom: 6px; }
 .ccard h4 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
 .ccard p { font-size: 13px; line-height: 20px; color: var(--text-sec); }
@@ -350,7 +348,6 @@ section { padding: 96px 0; }
   background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.11); border-radius: var(--r-card); padding: 24px;
   transition: background var(--t); position: relative;
 }
-.pcard:hover { background: rgba(255,255,255,0.11); }
 .pcard::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: var(--r-card) var(--r-card) 0 0; }
 .p1::before { background: var(--pu-lt); }
 .p2::before { background: var(--gr-lt); }
@@ -370,7 +367,6 @@ section { padding: 96px 0; }
 #reflexion .eyebrow { color: var(--ink-brand); }
 .refl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 24px; }
 .rcard { background: rgba(255,255,255,0.85); border: 1px solid var(--border); border-radius: var(--r-card); padding: 24px; box-shadow: var(--sh-card); transition: box-shadow var(--t), transform var(--t); }
-.rcard:hover { box-shadow: var(--sh-hover); transform: translateY(-2px); }
 .rcard-icon { font-size: 24px; margin-bottom: 14px; display: block; }
 .rcard h3 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
 .rcard-qs li { font-size: 13px; line-height: 18px; color: var(--text-sec); padding: 7px 0; border-bottom: 1px solid var(--pa-bg); display: flex; gap: 8px; align-items: flex-start; }
@@ -395,7 +391,6 @@ section { padding: 96px 0; }
 #recursos .eyebrow { color: var(--ac-blue); }
 .recursos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
 .recs-card { background: var(--bg); border: 1px solid var(--divider); border-radius: var(--r-card); padding: 20px 24px; box-shadow: var(--sh-card); transition: box-shadow var(--t), transform var(--t); }
-.recs-card:hover { box-shadow: var(--sh-hover); transform: translateY(-2px); }
 .recs-cat { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ac-blue); margin-bottom: 8px; }
 .recs-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
 .recs-items li { font-size: 13px; line-height: 18px; color: var(--text-sec); padding: 7px 0; border-bottom: 1px solid var(--divider); }
@@ -504,7 +499,6 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
   border: 1px solid var(--pa-bg); box-shadow: var(--sh-card);
   transition: box-shadow var(--t), transform var(--t);
 }
-.mmet-card:hover { box-shadow: var(--sh-hover); transform: translateY(-2px); }
 .mmet-icon {
   width: 38px; height: 38px; border-radius: 9px;
   background: rgba(255, 208, 68, 0.279); display: flex;
@@ -564,7 +558,6 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
   background: var(--page-bg); border: 1px solid var(--divider); border-radius: var(--r-card);
   padding: 22px 24px; transition: box-shadow var(--t), transform var(--t);
 }
-.profundo-card:hover { box-shadow: var(--sh-hover); transform: translateY(-2px); }
 .profundo-num { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-sm); margin-bottom: 6px; }
 .profundo-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; color: var(--text); }
 .profundo-card p { font-size: 13px; line-height: 1.65; color: var(--text-sec); }
@@ -647,16 +640,16 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
     <span class="antes-kicker reveal">Antes de empezar</span>
     <h2 class="antes-headline reveal d1">No es una carrera.<br/>Es una transformación.</h2>
     <p class="antes-sub reveal d2">Quizá te ilusiona explorar la IA y, al mismo tiempo, sientes presión por ponerte al día. Si te preocupa quedarte atrás, puedes empezar por lo que ya sabes hacer como diseñadora o diseñador.</p>
-    <div class="truths-grid reveal d3">
-      <div class="truth-card">
+    <div class="truths-grid">
+      <div class="truth-card reveal">
         <div class="truth-num">01</div>
         <p><strong>No estás tarde.</strong> La disciplina de AI Design todavía se está formando. Entras en el momento justo.</p>
       </div>
-      <div class="truth-card">
+      <div class="truth-card reveal">
         <div class="truth-num">02</div>
         <p><strong>No necesitas ser ingenier@.</strong> Necesitas entender cómo se comportan los sistemas, su estructura y su lógica, no volverte full-stack.</p>
       </div>
-      <div class="truth-card">
+      <div class="truth-card reveal">
         <div class="truth-num">03</div>
         <p><strong>Tu experiencia UX no se invalida.</strong> Se amplifica. Tu criterio y empatía son la mayor ventaja que tienes.</p>
       </div>
@@ -903,17 +896,17 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
               </div>
             </div>
             <div class="panel-right">
-              <div class="ccard">
+              <div class="ccard reveal">
                 <div class="ctag">Machine Learning</div>
                 <h4>La Máquina Aprende</h4>
                 <p>Como enseñar a un niño identificando perros sin reglas. El sistema identifica patrones en datos. Cuando falla, suele ser por generalizar mal. Tu rol: comunicar esa incertidumbre al usuario.</p>
               </div>
-              <div class="ccard">
+              <div class="ccard reveal">
                 <div class="ctag">NLP</div>
                 <h4>Entienden Palabras</h4>
                 <p>"Dame datos de ventas" y "Muéstrame cómo va la venta" son iguales para ti, diferentes para la máquina. NLP cierra esa brecha. Entenderlo te ayuda a escribir mejores prompts y prever malas interpretaciones.</p>
               </div>
-              <div class="ccard">
+              <div class="ccard reveal">
                 <div class="ctag">Generative AI</div>
                 <h4>Crea Cosas Nuevas</h4>
                 <p>Predice "dada esta entrada, ¿cuál es la siguiente palabra más probable?" repetido miles de veces. Un prompt confuso = salida confusa = <strong>mala UX</strong>. El prompt es la interfaz.</p>
@@ -940,17 +933,17 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
               </div>
             </div>
             <div class="panel-right">
-              <div class="ccard">
+              <div class="ccard reveal">
                 <div class="ctag">HAX — Principio 1</div>
                 <h4>Make AI Explainable</h4>
                 <p>Cuando el sistema decide, el usuario debe entender por qué. No basta con que sea correcta, debe ser comprensible. ¿Tooltip? ¿Panel? ¿Sección separada? La forma cambia todo.</p>
               </div>
-              <div class="ccard">
+              <div class="ccard reveal">
                 <div class="ctag">HAX — Principio 3</div>
                 <h4>Support Graceful Degradation</h4>
                 <p>"No entendí bien, ¿puedes reformular?" con opciones es mucho mejor que simplemente fallar. Cuando el sistema falla, no debe destruir la confianza.</p>
               </div>
-              <div class="ccard">
+              <div class="ccard reveal">
                 <div class="ctag">HAX — Principio 5</div>
                 <h4>Prioritize Human Agency</h4>
                 <p>El humano siempre debe sentir que está al control. AI ayuda, no reemplaza. Mantén visibles los controles manuales. Nunca ocultes la opción de "hazlo de otra forma".</p>
@@ -991,17 +984,17 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
               </div>
             </div>
             <div class="panel-right">
-              <div class="ccard">
+              <div class="ccard reveal">
                 <div class="ctag">Dialogue Flow vs. Conversational UI</div>
                 <h4>Estructura y Forma</h4>
                 <p><strong>Dialogue Flow:</strong> La estructura. "Si el usuario dice X, responde Y."<br/><strong>Conversational UI:</strong> La forma. ¿Chat? ¿Voz? ¿Botones junto al texto? Ambas son decisiones de diseño.</p>
               </div>
-              <div class="ccard">
+              <div class="ccard reveal">
                 <div class="ctag">Context & Memory</div>
                 <h4>La Diferencia que Importa</h4>
                 <p>Una buena conversación recuerda: "Veo que tienes el Plan Pro." La diferencia es memoria. Tu trabajo: diseñar qué recuerda el sistema y por cuánto tiempo.</p>
               </div>
-              <div class="ccard">
+              <div class="ccard reveal">
                 <div class="ctag">Handling Confusion</div>
                 <h4>Falla con Gracia</h4>
                 <p><strong>Mala:</strong> "No entiendo."<br/><strong>Buena:</strong> "¿Quisiste decir X o Y? O cuéntame más." Esto es lo que hace conversaciones útiles y construye confianza sostenida.</p>
@@ -1035,7 +1028,7 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
               </div>
             </div>
             <div class="panel-right">
-              <div class="ccard">
+              <div class="ccard reveal">
                 <div class="ctag">Memory Pattern</div>
                 <h4>¿Qué recuerda el sistema?</h4>
                 <div class="pblock"><span class="pk">Pattern:</span> <span class="pv">Conversational Memory</span>
@@ -1044,7 +1037,7 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
 <span class="pk">UI:</span>      <span class="pv">"Continuamos donde lo dejamos"</span>
 <span class="pk">Privacy:</span> <span class="pv">User can delete anytime</span></div>
               </div>
-              <div class="ccard">
+              <div class="ccard reveal">
                 <div class="ctag">Autonomy Pattern</div>
                 <h4>¿Qué hace sin pedirlo?</h4>
                 <div class="pblock"><span class="pk">Pattern:</span> <span class="pv">Suggestion Without Action</span>
@@ -1052,7 +1045,7 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
 <span class="pk">UI:</span>      <span class="pv">"Basado en tu proyecto anterior…"</span>
 <span class="pk">Never:</span>   <span class="pv">Suggestion auto-applies</span></div>
               </div>
-              <div class="ccard">
+              <div class="ccard reveal">
                 <div class="ctag">Uncertainty Pattern</div>
                 <h4>¿Cómo muestra incertidumbre?</h4>
                 <div class="pblock"><span class="pk">Pattern:</span> <span class="pv">Confidence Indicator</span>
@@ -1082,17 +1075,17 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
               </div>
             </div>
             <div class="panel-right">
-              <div class="ccard">
+              <div class="ccard reveal">
                 <div class="ctag">Elemento 1 — Claridad</div>
                 <h4>Especificidad que guía</h4>
                 <p><strong style="color:var(--text-sm)">Mala:</strong> "Necesito ayuda con mi diseño"<br/><br/><strong style="color:var(--gr-dk)">Buena:</strong> "Tengo un formulario de 10 campos que usuarios encuentran abrumador. ¿Qué técnicas de UX puedo usar para simplificarlo?"</p>
               </div>
-              <div class="ccard">
+              <div class="ccard reveal">
                 <div class="ctag">Elemento 2 — Contexto</div>
                 <h4>El contexto mejora todo</h4>
                 <p><strong style="color:var(--text-sm)">Mala:</strong> "¿Es buena esta idea?"<br/><br/><strong style="color:var(--gr-dk)">Buena:</strong> "Estoy diseñando para padres que monitorean el progreso escolar de sus hijos. La idea es un resumen de 30 segundos con alertas…"</p>
               </div>
-              <div class="ccard">
+              <div class="ccard reveal">
                 <div class="ctag">Elemento 3 — Restricciones</div>
                 <h4>Los límites focalizan</h4>
                 <p>El sistema necesita saber sus límites para enfocar:<br/>"Responde en máximo 100 palabras" · "Tono casual" · "Solo WCAG 2.1 AA"</p>
@@ -1119,17 +1112,17 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
               </div>
             </div>
             <div class="panel-right">
-              <div class="ccard">
+              <div class="ccard reveal">
                 <div class="ctag">Fairness</div>
                 <h4>Justicia desde el diseño</h4>
                 <p>¿El sistema trata a todos equitativamente? Pregunta en el diseño: "¿Podría este sistema discriminar a algún grupo?" Si la respuesta es sí, diseña mitigaciones antes de construir.</p>
               </div>
-              <div class="ccard">
+              <div class="ccard reveal">
                 <div class="ctag">Transparency + Accountability</div>
                 <h4>Transparencia y Responsabilidad</h4>
                 <p>El usuario debe saber qué hace el sistema y por qué. Siempre debe existir una forma de que un humano revise, cuestione y revoque decisiones del sistema.</p>
               </div>
-              <div class="ccard">
+              <div class="ccard reveal">
                 <div class="ctag">Privacy + Inclusion</div>
                 <h4>Privacidad e Inclusión</h4>
                 <p>Controles de privacidad accesibles, no enterrados en 10 clics. Prueba con usuarios diversos. Considera idiomas, culturas y habilidades diferentes.</p>
@@ -1519,8 +1512,16 @@ document.getElementById('navLinks').addEventListener('click', event => {
 });
 
 // ── Reveal ──
-const obs = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) x.target.classList.add('visible'); }), { threshold: 0.1 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+if ('IntersectionObserver' in window) {
+  const entryObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('visible');
+      entryObserver.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll('.reveal').forEach(element => entryObserver.observe(element));
+}
 
 // ── Active nav ──
 const navLinks = document.querySelectorAll('.nav-links a');
