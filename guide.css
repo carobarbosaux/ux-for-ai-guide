@@ -359,20 +359,39 @@ section:target .eyebrow::before {
   .practice-row a { display:inline-flex; align-items:center; min-height:44px }
 }
 
-#emergentes header { max-width:64ch }
-.glossary-topic {
-  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr);
-  gap:clamp(32px,5vw,72px); align-items:baseline; margin-top:clamp(32px,4vw,52px);
+.glossary-spread {
+  display:grid; grid-template-columns:minmax(0, .85fr) minmax(0, 1.45fr);
+  gap:clamp(32px, 6vw, 88px); align-items:start;
+  border-top:1px solid var(--border); padding-top:clamp(28px, 4vw, 52px);
+  color:var(--ink-brand);
 }
-.glossary-topic h4 {
-  max-width:24ch; font:500 clamp(22px,2.25vw,29px)/1.2 var(--font-display);
-  letter-spacing:-.02em; text-wrap:balance;
+.glossary-intro { position:sticky; top:88px }
+.glossary-intro h3 {
+  font:600 clamp(32px, 3.4vw, 48px)/1.08 var(--font-display);
+  letter-spacing:-.035em; text-wrap:balance;
 }
-.glossary-topic dl, .glossary-topic > p { max-width:64ch }
-.glossary-topic dl > div + div { margin-top:16px }
-.glossary-topic dt { font:600 18px/1.4 var(--font-display); color:var(--ink-brand) }
-.glossary-topic dd, .glossary-application p { margin:3px 0 0; color:var(--ink); line-height:1.6 }
-@media (max-width:700px) {
-  .glossary-topic { grid-template-columns:1fr; gap:16px }
-  .glossary-topic h4 { max-width:30ch }
+.glossary-intro h3 span { display:block; color:var(--ink-accent) }
+.glossary-intro p { max-width:37ch; margin:18px 0; color:var(--ink); line-height:1.65 }
+.glossary-index { list-style:none; padding:0 }
+.glossary-index a {
+  display:inline-flex; align-items:center; min-height:36px; color:var(--ink-brand);
+  font:500 15px/1.4 var(--font-display); text-underline-offset:.25em;
+}
+.glossary-index a:hover { color:var(--ink-accent) }
+.glossary-chapter + .glossary-chapter, .glossary-afterword {
+  border-top:1px solid var(--border); margin-top:26px; padding-top:24px;
+}
+.glossary-entries h4 { font:600 clamp(22px, 2vw, 28px)/1.2 var(--font-display); margin-bottom:14px; letter-spacing:-.02em }
+.glossary-chapter dl > div { max-width:65ch; font-size:16px; line-height:1.65; color:var(--ink) }
+.glossary-chapter dl > div + div { margin-top:10px }
+.glossary-chapter dt, .glossary-chapter dd { display:inline; margin:0 }
+.glossary-chapter dt { font-weight:600; color:var(--ink-brand) }
+.glossary-chapter dt::after { content:". " }
+.glossary-afterword p { max-width:65ch; color:var(--ink); line-height:1.65 }
+@media (max-width:800px) {
+  .glossary-spread { display:block }
+  .glossary-intro { position:static; margin-bottom:32px }
+  .glossary-intro p { max-width:58ch }
+  .glossary-index { display:flex; flex-wrap:wrap; column-gap:18px }
+  .glossary-index a { min-height:44px }
 }
