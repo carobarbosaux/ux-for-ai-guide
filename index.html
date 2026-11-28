@@ -822,19 +822,55 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
 <p class="ux-ai-callout">Tu foco ya no está solo en la pantalla. También está en cómo se comporta el sistema, cómo comunica lo que hace, qué decide y cómo deja espacio para que la persona mantenga el control.</p>
 </div>
 <div class="guide-block" id="tipologias">
-<h3>Qué tipos de producto con IA puedo diseñar</h3>
-<div class="table-scroll">
-<table><caption>Configuraciones de producto</caption>
-<thead>
-<tr><th scope="col">Configuración</th><th scope="col">Ejemplo</th><th scope="col">Decisión de diseño clave</th></tr></thead>
-<tbody>
-<tr><th scope="row">Funcionalidad con IA</th><td data-label="Ejemplo">Clasificar fotografías automáticamente</td><td data-label="Decisión de diseño clave">¿Cómo corrige la persona una clasificación?</td></tr>
-<tr><th scope="row">Sistema predictivo o recomendador</th><td data-label="Ejemplo">Recomendar contenidos</td><td data-label="Decisión de diseño clave">¿Cómo se explican y se ajustan las recomendaciones?</td></tr>
-<tr><th scope="row">Asistente</th><td data-label="Ejemplo">Ayudar a redactar un correo</td><td data-label="Decisión de diseño clave">¿Cuándo pedir aclaraciones o proponer alternativas?</td></tr>
-<tr><th scope="row">Workflow con IA</th><td data-label="Ejemplo">Clasificar solicitudes y generar un borrador siguiendo pasos definidos</td><td data-label="Decisión de diseño clave">¿Qué ocurre si una etapa falla?</td></tr>
-<tr><th scope="row">Agente</th><td data-label="Ejemplo">Investigar, elegir herramientas y adaptar los siguientes pasos según los resultados</td><td data-label="Decisión de diseño clave">¿Qué delega la persona, qué puede ejecutar el agente y cuándo debe detenerse?</td></tr></tbody></table>
-</div>
-<p>No es una escalera evolutiva. Las configuraciones se combinan: un asistente puede apoyarse en workflows o en agentes. La diferencia entre workflow y agente es de arquitectura: en un workflow los pasos están predefinidos; en un agente, el modelo decide parte de ellos.</p>
+  <h3>Qué tipos de producto con IA puedo diseñar</h3>
+  <ul class="type-examples">
+    <li class="type-entry">
+      <h4>Funcionalidad con IA</h4>
+      <div class="type-sequence"><span>Foto</span><span aria-hidden="true" class="type-arrow">→</span><span>Etiqueta</span></div>
+      <p>Clasificar fotografías automáticamente.</p>
+      <div class="type-decision">
+        <span>Decisión de diseño</span>
+        <p>¿Cómo corrige la persona una clasificación?</p>
+      </div>
+    </li>
+    <li class="type-entry">
+      <h4>Sistema predictivo o recomendador</h4>
+      <div class="type-sequence"><span>Preferencias</span><span aria-hidden="true" class="type-arrow">→</span><span>Sugerencias</span></div>
+      <p>Recomendar contenidos.</p>
+      <div class="type-decision">
+        <span>Decisión de diseño</span>
+        <p>¿Cómo se explican y se ajustan las recomendaciones?</p>
+      </div>
+    </li>
+    <li class="type-entry">
+      <h4>Asistente</h4>
+      <div class="type-sequence"><span>Petición</span><span aria-hidden="true" class="type-arrow">→</span><span>Borrador</span></div>
+      <p>Ayudar a redactar un correo.</p>
+      <div class="type-decision">
+        <span>Decisión de diseño</span>
+        <p>¿Cuándo pedir aclaraciones o proponer alternativas?</p>
+      </div>
+    </li>
+    <li class="type-entry">
+      <h4>Workflow con IA</h4>
+      <div class="type-sequence"><span>Solicitud</span><span aria-hidden="true" class="type-arrow">→</span><span>Clasificación</span><span aria-hidden="true" class="type-arrow">→</span><span>Borrador</span></div>
+      <p>Clasificar solicitudes y generar un borrador siguiendo pasos definidos.</p>
+      <div class="type-decision">
+        <span>Decisión de diseño</span>
+        <p>¿Qué ocurre si una etapa falla?</p>
+      </div>
+    </li>
+    <li class="type-entry">
+      <h4>Agente</h4>
+      <div class="type-sequence"><span>Objetivo</span><span aria-hidden="true" class="type-arrow">→</span><span>Resultado parcial</span><span aria-hidden="true" class="type-arrow">→</span><span>Siguiente paso</span></div>
+      <p>Investigar, elegir herramientas y adaptar los siguientes pasos según los resultados.</p>
+      <div class="type-decision">
+        <span>Decisión de diseño</span>
+        <p>¿Qué delega la persona, qué puede ejecutar el agente y cuándo debe detenerse?</p>
+      </div>
+    </li>
+  </ul>
+  <p class="type-note">No es una escalera evolutiva. Las configuraciones se combinan: un asistente puede apoyarse en workflows o en agentes. La diferencia entre workflow y agente es de arquitectura: en un <strong>workflow</strong> los pasos están predefinidos; en un <strong>agente</strong>, el modelo decide parte de ellos.</p>
 </div>
 <div class="guide-block" id="mapa-producto">
 <h3>Mapa del producto inteligente</h3>

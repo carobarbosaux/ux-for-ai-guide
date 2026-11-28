@@ -211,3 +211,39 @@ section:target .eyebrow::before {
   #autodiagnostico td[data-label="Pregunta"] { padding-block: 4px 8px; }
   .assessment-choice span { display: inline; }
 }
+
+/* Cada ejemplo reúne el comportamiento del sistema y la decisión que plantea. */
+.type-examples {
+  display: grid;
+  gap: var(--space-16);
+  margin-block: var(--space-24);
+}
+.type-entry {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-20);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.type-entry h4 { color: var(--ink-brand); font: 600 1.2rem/1.25 var(--font-display); }
+.type-sequence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .4em;
+  margin-block: var(--space-16) var(--space-8);
+  color: var(--ink-brand);
+  font: 500 .875rem/1.5 var(--font-display);
+}
+.type-arrow { color: var(--ink-accent); }
+.type-entry > p { color: var(--ink-muted); font-size: .875rem; margin-bottom: var(--space-20); }
+.type-decision { border-top: 1px solid var(--border); margin-top: auto; padding-top: var(--space-16); }
+.type-decision span { color: var(--ink-muted); font-size: .75rem; font-weight: 600; }
+.type-decision p { margin-top: 4px; line-height: 1.5; }
+#tipologias .type-note { max-width: 76ch; }
+@media (min-width: 840px) {
+  .type-examples { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .type-entry { grid-column: span 2; }
+  .type-entry:nth-last-child(-n+2) { grid-column: span 3; }
+}
