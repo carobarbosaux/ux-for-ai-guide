@@ -358,3 +358,21 @@ section:target .eyebrow::before {
   .practice-row td { margin-top:4px }
   .practice-row a { display:inline-flex; align-items:center; min-height:44px }
 }
+
+#emergentes header { max-width:64ch }
+.glossary-topic {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr);
+  gap:clamp(32px,5vw,72px); align-items:baseline; margin-top:clamp(32px,4vw,52px);
+}
+.glossary-topic h4 {
+  max-width:24ch; font:500 clamp(22px,2.25vw,29px)/1.2 var(--font-display);
+  letter-spacing:-.02em; text-wrap:balance;
+}
+.glossary-topic dl, .glossary-topic > p { max-width:64ch }
+.glossary-topic dl > div + div { margin-top:16px }
+.glossary-topic dt { font:600 18px/1.4 var(--font-display); color:var(--ink-brand) }
+.glossary-topic dd, .glossary-application p { margin:3px 0 0; color:var(--ink); line-height:1.6 }
+@media (max-width:700px) {
+  .glossary-topic { grid-template-columns:1fr; gap:16px }
+  .glossary-topic h4 { max-width:30ch }
+}
