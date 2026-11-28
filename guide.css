@@ -44,7 +44,15 @@ nav { background: var(--bg); backdrop-filter: none; }
 .sentir-tag:nth-child(3n) { background: var(--support-soft); color: var(--on-support-soft); }
 .truth-card, .mmet-card, .qcard, .rcard, .profundo-card, .shift-card, .mcard, .error-card, .recs-card { background: var(--surface); border: 1px solid var(--border); box-shadow: none; }
 .ph { display: inline-block; width: 1.25em; height: 1.25em; vertical-align: -.2em; }
-.mmet-icon, .qcard-icon, .rcard-icon { color: var(--ink-brand); background: var(--brand-soft); }
+.mmet-icon, .qcard-icon, .rcard-icon {
+  display: block;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 14px;
+  color: var(--ink-brand);
+  background: transparent;
+}
+:is(.mmet-icon, .qcard-icon, .rcard-icon) .ph { display: block; width: 100%; height: 100%; }
 .jta { border-color: var(--border-strong); }
 .pilar-tab.active { background: var(--primary); color: var(--on-primary); }
 footer, footer a { color: var(--secundary-200); }
@@ -56,8 +64,32 @@ footer, footer a { color: var(--secundary-200); }
   .nav-links.open a { display: block; padding: 12px; }
   .nav-inner { padding-inline: 20px; }
 }
+/* Las flechas responden dentro del enlace para mantener estable el área de clic. */
+@media (prefers-reduced-motion: no-preference) {
+  .cover-cta span, .contents a::after {
+    transition: transform 160ms cubic-bezier(.16, 1, .3, 1);
+  }
+  .cover-cta:is(:focus-visible, :active) span { transform: translateX(4px); }
+  .contents a:is(:focus-visible, :active)::after { transform: translate(2px, -2px); }
+  @media (hover: hover) {
+    .cover-cta:hover span { transform: translateX(4px); }
+    .contents a:hover::after { transform: translate(2px, -2px); }
+  }
+  .pilar-tab.active .tab-n { display: inline-block; animation: select-pillar 180ms ease-out; }
+  @media (max-width: 768px) {
+    .nav-links.open { transform-origin: top; animation: open-menu 160ms ease-out; }
+  }
+}
+@keyframes select-pillar {
+  from { opacity: .55; transform: translateY(2px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes open-menu {
+  from { opacity: .65; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
 }
 .pilar-tab.active .tab-n { color: var(--secundary-200); }
