@@ -318,3 +318,29 @@ section:target .eyebrow::before {
   .pillar-select:not([hidden]) { display:block; width:100%; min-height:46px; padding:8px 12px; margin:0 0 24px; color:var(--ink-brand); background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); font:500 16px var(--font-display) }
 }
 .pillar-reader:has(.pilares-tabs[hidden]) { display:block }
+
+.guide-feature { border-top:1px solid var(--border); padding-top:clamp(24px,4vw,48px); color:var(--ink-brand) }
+.guide-feature header { margin-bottom:24px; max-width:70ch }
+.guide-feature header h3 { font:600 clamp(24px,3vw,36px)/1.15 var(--font-display); letter-spacing:-.025em; text-wrap:balance }
+.guide-feature header p { margin-top:12px; line-height:1.65 }
+.skill-paths { list-style:none }
+.skill-paths li { display:flex; align-items:baseline; justify-content:space-between; gap:20px; padding:12px 0 }
+.skill-paths li + li { border-top:1px solid var(--border) }
+.guide-feature h4 { font:600 18px/1.35 var(--font-display) }
+.skill-paths p, .dimension-line p, .feature-note p { margin-top:4px; line-height:1.6 }
+.skill-paths a, .guide-feature .feature-note a { color:var(--ink-brand); text-underline-offset:.2em }
+.skill-paths a { flex:none; padding-block:8px }
+.guide-feature .feature-note { max-width:70ch; margin:24px 0 0; padding:16px 20px; background:var(--brand-soft); color:var(--on-brand-soft); border-radius:var(--radius-sm) }
+.dimension-line { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:clamp(24px,5vw,64px); border-top:1px solid var(--border); padding:20px 0 }
+.dimension-line dl { display:grid; grid-template-columns:auto 1fr; align-items:baseline; gap:8px 16px }
+.dimension-line dt { font-size:.875rem; font-weight:600 }
+.guide-feature dd { margin:0; line-height:1.55 }
+.reference-list { display:grid; grid-template-columns:minmax(120px,.65fr) minmax(0,2fr); gap:14px 24px; padding:8px 0 16px }
+.reference-list dt { font-weight:600 }
+@media (max-width:640px) {
+  .dimension-line, .dimension-line dl, .reference-list { grid-template-columns:1fr; gap:4px }
+  .dimension-line dl { margin-top:8px }
+  .dimension-line dd + dt, .reference-list dd + dt { margin-top:10px }
+  .skill-paths li { display:block }
+  .skill-paths a { display:inline-block }
+}

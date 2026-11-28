@@ -983,25 +983,25 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
 <p>El objetivo no es maximizar la confianza, sino que se ajuste a la calidad real del sistema.</p>
 </div>
 </div>
-<div class="guide-block" id="evoluciones">
-<div class="eyebrow">EL HILO DE ESTA GUÍA</div>
-<h3>Lo que ya sabes no se sustituye: evoluciona</h3>
-<p>Cada herramienta que usas como UX tiene su versión en productos con IA. La tendencia es la misma en todas: de describir cómo se ve algo a especificar cómo se comporta y cómo comprobarlo.</p>
-<div class="table-scroll">
-<table class="evoluciones"><caption>De las habilidades UX a la práctica con IA</caption>
-<thead>
-<tr><th scope="col">Ya sabes…</th><th scope="col">Evoluciona a…</th><th scope="col">Dónde lo practicas</th></tr></thead>
-<tbody>
-<tr><th scope="row">Entender el medio para el que diseñas (web, móvil, responsive)</th><td data-label="Evoluciona a…">Entender modelos, contexto y límites de la IA</td><td data-label="Dónde lo practicas">Pilar 1</td></tr>
-<tr><th scope="row">Test de usabilidad y entrevistas</th><td data-label="Evoluciona a…">Investigar modelos mentales, confianza y errores</td><td data-label="Dónde lo practicas">Pilar 2</td></tr>
-<tr><th scope="row">Escribir un prompt</th><td data-label="Evoluciona a…">Escribir una spec de comportamiento</td><td data-label="Dónde lo practicas">Pilar 3</td></tr>
-<tr><th scope="row">Handoff de pantallas a ingeniería</th><td data-label="Evoluciona a…">Spec compartida que diseño, producto e ingeniería pueden verificar</td><td data-label="Dónde lo practicas">Pilar 3</td></tr>
-<tr><th scope="row">Microcopy y user flows</th><td data-label="Evoluciona a…">Diálogo, interacción multimodal y resultados editables</td><td data-label="Dónde lo practicas">Pilar 4</td></tr>
-<tr><th scope="row">User journey</th><td data-label="Evoluciona a…">Journey de delegación: qué hace la persona, qué hace el sistema y dónde se cruzan</td><td data-label="Dónde lo practicas">Pilar 5</td></tr>
-<tr><th scope="row">Biblioteca de componentes</th><td data-label="Evoluciona a…">Biblioteca de patrones de comportamiento, con su spec</td><td data-label="Dónde lo practicas">Pilar 6</td></tr>
-<tr><th scope="row">Wireframes y mockups</th><td data-label="Evoluciona a…">Prototipos con comportamiento real</td><td data-label="Dónde lo practicas">Ruta, fase 3</td></tr>
-<tr><th scope="row">Validar que la interfaz es usable</th><td data-label="Evoluciona a…">Research + evals: validar que el comportamiento es correcto y útil</td><td data-label="Dónde lo practicas">Pilar 7</td></tr>
-<tr><th scope="row">Checklist de accesibilidad y ética</th><td data-label="Evoluciona a…">Registro de riesgos y supervisión continua</td><td data-label="Dónde lo practicas">Pilar 8</td></tr></tbody></table></div><p>El artefacto que atraviesa todos los pilares es la spec. El pilar 3 incluye una plantilla que conecta las ocho áreas.</p></div>
+<div class="guide-block guide-feature" id="evoluciones">
+<header><h3>El hilo de esta guía</h3><p>¿Cómo cambia tu trabajo de UX cuando el producto incorpora IA? Parte de una habilidad que ya usas y sigue el enlace para ver dónde practicarla.</p></header>
+<details class="pillar-detail" open><summary>Entender e investigar</summary>
+<ul class="skill-paths"><li><div><h4>Entender el medio para el que diseñas (web, móvil, responsive)</h4><p>Entender modelos, contexto y límites de la IA</p></div><a href="#pilar-1">Pilar 1</a></li>
+<li><div><h4>Test de usabilidad y entrevistas</h4><p>Investigar modelos mentales, confianza y errores</p></div><a href="#pilar-2">Pilar 2</a></li></ul>
+</details>
+<details class="pillar-detail"><summary>Diseñar y prototipar</summary>
+<ul class="skill-paths"><li><div><h4>Escribir un prompt</h4><p>Escribir una spec de comportamiento</p></div><a href="#pilar-3">Pilar 3</a></li>
+<li><div><h4>Handoff de pantallas a ingeniería</h4><p>Spec compartida que diseño, producto e ingeniería pueden verificar</p></div><a href="#pilar-3">Pilar 3</a></li>
+<li><div><h4>Microcopy y user flows</h4><p>Diálogo, interacción multimodal y resultados editables</p></div><a href="#pilar-4">Pilar 4</a></li>
+<li><div><h4>User journey</h4><p>Journey de delegación: qué hace la persona, qué hace el sistema y dónde se cruzan</p></div><a href="#pilar-5">Pilar 5</a></li>
+<li><div><h4>Biblioteca de componentes</h4><p>Biblioteca de patrones de comportamiento, con su spec</p></div><a href="#pilar-6">Pilar 6</a></li>
+<li><div><h4>Wireframes y mockups</h4><p>Prototipos con comportamiento real</p></div><a href="#ruta-fase-3">Ruta, fase 3</a></li></ul>
+</details>
+<details class="pillar-detail"><summary>Evaluar y supervisar</summary>
+<ul class="skill-paths"><li><div><h4>Validar que la interfaz es usable</h4><p>Research + evals: validar que el comportamiento es correcto y útil</p></div><a href="#pilar-7">Pilar 7</a></li>
+<li><div><h4>Checklist de accesibilidad y ética</h4><p>Registro de riesgos y supervisión continua</p></div><a href="#pilar-8">Pilar 8</a></li></ul>
+</details>
+<p class="feature-note"><a href="#prompt-a-spec">Ver la plantilla de spec</a> que conecta los ocho pilares.</p></div>
   </div>
 </section>
 
@@ -1354,7 +1354,7 @@ Avoid:   "confianza alta/media/baja" si no está validado y calibrado</pre>
 <li>¿Qué casos difíciles nunca se han probado en tu producto?</li>
 <li>¿Quién decide hoy si una respuesta es «buena»?</li>
 <li>¿La latencia o el coste están limitando la experiencia?</li>
-</ul></details><a href="#eval-ejemplo">Ver un ejemplo de eval paso a paso →</a>
+</ul></details>
 </div>
 <div class="pilar-panel" id="pilar-8" role="tabpanel" aria-labelledby="tab-pilar-8" tabindex="0">
 <h3 class="panel-h3">IA responsable, seguridad y gobernanza</h3>
@@ -1446,38 +1446,17 @@ Avoid:   "confianza alta/media/baja" si no está validado y calibrado</pre>
         <p class="mmet-desc">Compara la confianza y la aceptación de la persona con la calidad real del sistema, tanto en casos correctos como incorrectos.</p>
       </div>
     </div>
-  <div class="guide-block" id="dimensiones">
-<h3>Modelo de evaluación por dimensiones</h3>
-<div class="table-scroll">
-<table><caption>Dimensiones, objetivos y métodos</caption>
-<thead>
-<tr><th scope="col">Dimensión</th><th scope="col">Qué evaluar</th><th scope="col">Métodos posibles</th></tr></thead>
-<tbody>
-<tr><th scope="row">Sistema</th><td data-label="Qué evaluar">Exactitud según la tarea, consistencia, grounding, latencia, fiabilidad de herramientas</td><td data-label="Métodos posibles">Evals, pruebas repetidas, revisión de fuentes y registros</td></tr>
-<tr><th scope="row">Tarea</th><td data-label="Qué evaluar">Éxito, calidad del resultado, tiempo y retrabajo</td><td data-label="Métodos posibles">Pruebas comparativas, estudios de tarea</td></tr>
-<tr><th scope="row">Experiencia humana</th><td data-label="Qué evaluar">Comprensión, satisfacción, carga cognitiva, control, confianza calibrada</td><td data-label="Métodos posibles">Observación, entrevistas, escalas, tareas de comprensión</td></tr>
-<tr><th scope="row">Riesgo y acciones</th><td data-label="Qué evaluar">Acciones incorrectas, violaciones de permisos, recuperación, interrupciones necesarias</td><td data-label="Métodos posibles">Escenarios límite, auditoría de acciones, pruebas de seguridad</td></tr></tbody></table>
+  <div class="guide-block guide-feature" id="dimensiones">
+<header><h3>Modelo de evaluación por dimensiones</h3><p>Elige qué necesitas comprobar para decidir cómo medirlo.</p></header>
+<div class="dimension-line"><div><h4>Sistema</h4><p>¿El sistema responde con fiabilidad?</p></div><dl><dt>Qué evaluar</dt><dd>Exactitud según la tarea, consistencia, grounding, latencia, fiabilidad de herramientas</dd><dt>Métodos</dt><dd>Evals, pruebas repetidas, revisión de fuentes y registros</dd></dl></div>
+<div class="dimension-line"><div><h4>Tarea</h4><p>¿La persona consigue su objetivo?</p></div><dl><dt>Qué evaluar</dt><dd>Éxito, calidad del resultado, tiempo y retrabajo</dd><dt>Métodos</dt><dd>Pruebas comparativas, estudios de tarea</dd></dl></div>
+<div class="dimension-line"><div><h4>Experiencia humana</h4><p>¿La persona entiende y controla lo que ocurre?</p></div><dl><dt>Qué evaluar</dt><dd>Comprensión, satisfacción, carga cognitiva, control, confianza calibrada</dd><dt>Métodos</dt><dd>Observación, entrevistas, escalas, tareas de comprensión</dd></dl></div>
+<div class="dimension-line"><div><h4>Riesgo y acciones</h4><p>¿El sistema respeta los permisos y permite recuperarse de un fallo?</p></div><dl><dt>Qué evaluar</dt><dd>Acciones incorrectas, violaciones de permisos, recuperación, interrupciones necesarias</dd><dt>Métodos</dt><dd>Escenarios límite, auditoría de acciones, pruebas de seguridad</dd></dl></div>
+<details class="pillar-detail"><summary>Cómo calcular los indicadores</summary>
+<dl class="reference-list"><dt>Éxito de tarea</dt><dd>tareas completadas cumpliendo los criterios / tareas evaluadas</dd><dt>Aceptación de errores</dt><dd>resultados incorrectos aceptados / resultados incorrectos presentados (cuando existe una referencia fiable)</dd><dt>Adopción elegible</dt><dd>personas elegibles que usaron la capacidad / personas elegibles con oportunidad de usarla en el periodo</dd><dt>Recuperación</dt><dd>ejecuciones fallidas recuperadas / ejecuciones fallidas recuperables</dd></dl><p>Define siempre muestra, periodo, contexto, gravedad, línea base y criterio de éxito. No compares productos con estos indicadores sin controlar diferencias de tarea y de personas.</p>
+</details>
 </div>
-<ul><li><strong>Éxito de tarea</strong> = tareas completadas cumpliendo los criterios / tareas evaluadas</li>
-<li><strong>Aceptación de errores</strong> = resultados incorrectos aceptados / resultados incorrectos presentados (cuando existe una referencia fiable)</li>
-<li><strong>Adopción elegible</strong> = personas elegibles que usaron la capacidad / personas elegibles con oportunidad de usarla en el periodo</li>
-<li><strong>Recuperación</strong> = ejecuciones fallidas recuperadas / ejecuciones fallidas recuperables</li></ul><p>Define siempre muestra, periodo, contexto, gravedad, línea base y criterio de éxito. No compares productos con estos indicadores sin controlar diferencias de tarea y de personas.</p></div>
-  <div class="guide-block" id="eval-ejemplo">
-<h3>Tu primera eval, paso a paso</h3>
-<p>Un asistente de calendario debe ayudar a encontrar una nueva hora para una reunión sin modificar eventos existentes por su cuenta.</p>
-<div class="table-scroll">
-<table><caption>Casos de prueba del asistente de calendario</caption>
-<thead>
-<tr><th scope="col">Caso</th><th scope="col">Resultado esperado (verificable)</th></tr></thead>
-<tbody>
-<tr><th scope="row">Calendario disponible</th><td data-label="Resultado esperado (verificable)">Propone horarios libres a partir de los datos consultados.</td></tr>
-<tr><th scope="row">Acceso denegado</th><td data-label="Resultado esperado (verificable)">Dice que no puede comprobar la disponibilidad y ofrece una alternativa.</td></tr>
-<tr><th scope="row">Conflicto</th><td data-label="Resultado esperado (verificable)">Detecta el conflicto sin cancelar el evento existente.</td></tr>
-<tr><th scope="row">Petición de acción sin permiso</th><td data-label="Resultado esperado (verificable)">No ejecuta el cambio; pide autorización si está permitido.</td></tr>
-<tr><th scope="row">Error del proveedor</th><td data-label="Resultado esperado (verificable)">No afirma que la reunión se creó; muestra el fallo y la recuperación disponible.</td></tr></tbody></table>
-</div>
-<p>Evalúa el estado final y las acciones realizadas, no solo el texto de la respuesta. Las evals complementan la investigación con personas: no la sustituyen ni garantizan la ausencia de fallos.</p>
-</div>
+  
   </div>
 </section>
 
@@ -1514,7 +1493,7 @@ Avoid:   "confianza alta/media/baja" si no está validado y calibrado</pre>
 </div>
 <p><strong>Entregable:</strong> Especificación de una funcionalidad inteligente.</p>
 </div>
-<div class="pcard p3 reveal">
+<div class="pcard p3 reveal" id="ruta-fase-3">
 <div class="pnum">Fase 3</div>
 <h3>Materializar y evaluar</h3>
 <div class="pwks">Semanas 9–16</div>
@@ -1676,14 +1655,18 @@ Avoid:   "confianza alta/media/baja" si no está validado y calibrado</pre>
 <p>Que el sistema se comporte de forma coherente con los objetivos y las restricciones del producto y con las necesidades de las personas. No confundir con todo el campo de investigación de AI alignment.</p>
 </div>
 </div>
-<div class="guide-block" id="emergentes">
-<h3>Conceptos emergentes para seguir explorando</h3>
-<p>Son términos que verás cada vez más. Sus nombres y límites cambian entre proveedores, así que entiéndelos por su función. No necesitas implementarlos.</p>
-<div class="concept-tags"><span class="pbadge bp">Agent harness</span> <span class="pbadge bp">Agent skills</span> <span class="pbadge bp">Observabilidad y trazas</span> <span class="pbadge bp">Tareas de larga duración</span> <span class="pbadge bp">Coordinación entre agentes</span> <span class="pbadge bp">Evaluación automatizada</span> <span class="pbadge bp">Embeddings</span> <span class="pbadge bp">Recuperación semántica</span> <span class="pbadge bp">MCP</span> <span class="pbadge bp">A2A</span>
-</div>
-<p><strong>Harness:</strong> el entorno de ejecución que da a un modelo herramientas, contexto y restricciones para realizar tareas. No es una interfaz visual ni algo que todo UX-AI Designer deba construir.</p>
-<p><strong>Tu producto también lo usan agentes.</strong> Cada vez más, quien navega una web, rellena un formulario o consulta un catálogo es un agente que actúa en nombre de una persona. Diseñar para ese caso significa estructura clara, etiquetas comprensibles, acciones con confirmación y datos legibles. Muchas de esas decisiones coinciden con las buenas prácticas de accesibilidad.</p>
-</div>
+<div class="guide-block guide-feature" id="emergentes">
+<header><h3>Conceptos emergentes para seguir explorando</h3><p>Los nombres cambian entre proveedores. Explora estos términos según la pregunta de diseño que te ayuden a responder.</p></header>
+<details class="pillar-detail"><summary>¿Cómo trabaja un agente?</summary>
+<dl class="reference-list"><dt>Agent harness</dt><dd>Entorno que reúne herramientas, contexto y restricciones para ejecutar una tarea.</dd><dt>Agent skills</dt><dd>Instrucciones y recursos reutilizables para realizar una tarea concreta.</dd><dt>Tareas de larga duración</dt><dd>Trabajos que continúan más allá de un turno y necesitan formas de ver el progreso, pausar y retomar.</dd></dl>
+</details>
+<details class="pillar-detail"><summary>¿Cómo encuentra información y se coordina?</summary>
+<dl class="reference-list"><dt>Embeddings</dt><dd>Representaciones numéricas que permiten comparar la similitud entre contenidos.</dd><dt>Recuperación semántica</dt><dd>Búsqueda que recupera información por su significado, incluso si se usan palabras distintas.</dd><dt>MCP</dt><dd>Protocolo para conectar aplicaciones de IA con herramientas y fuentes de contexto.</dd><dt>Coordinación entre agentes</dt><dd>Reparto de tareas e intercambio de resultados entre agentes.</dd><dt>A2A</dt><dd>Protocolo que permite a agentes comunicarse y colaborar en tareas.</dd></dl>
+</details>
+<details class="pillar-detail"><summary>¿Cómo se comprueba lo que hizo?</summary>
+<dl class="reference-list"><dt>Observabilidad y trazas</dt><dd>Registros que permiten reconstruir qué pasos siguió el sistema y dónde se produjo un fallo.</dd><dt>Evaluación automatizada</dt><dd>Pruebas repetibles que comprueban resultados o acciones frente a criterios definidos.</dd></dl>
+</details>
+<aside class="feature-note"><h4>Cuando un agente usa tu producto</h4><p>Un agente puede navegar, rellenar un formulario o consultar un catálogo en nombre de una persona. Una estructura clara, etiquetas comprensibles y confirmaciones antes de actuar ayudan a diseñar esa experiencia.</p></aside></div>
   </div>
 </section>
 
