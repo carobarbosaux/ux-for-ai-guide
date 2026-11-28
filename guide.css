@@ -157,3 +157,25 @@ section:target .eyebrow::before {
 }
 
 .ux-ai-col h3 { color:var(--on-primary); margin-bottom:10px; font-size:19px } .ux-ai-col:last-child h3 { color:var(--tertiary-200) }
+
+.pilar-panel { display:block; animation:none; margin-top:20px }
+.pilar-panel[hidden],.pilares-tabs[hidden] { display:none }
+.pilares-tabs { flex-wrap:wrap; height:auto; max-width:100% }
+.panel-layout > * { min-width:0 }
+.concept-tags { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 18px }
+.concept-tags .pbadge { margin:0; text-transform:none; letter-spacing:normal }
+.spec-add { display:flex; align-items:flex-start; gap:10px; margin:16px 0; padding:16px; background:var(--brand-soft); color:var(--on-brand-soft); border-radius:var(--radius-sm) }
+.spec-add svg { flex:none }
+.pblock { white-space:pre-wrap; overflow-wrap:anywhere; color:var(--secundary-200) }
+.spec-ref { color:var(--support-300) }
+@media(max-width:768px) { .pilares-tabs { flex-wrap:nowrap; overflow:auto; justify-content:flex-start; padding:5px; scroll-padding:5px } .pilar-tab { flex:none; min-height:44px } }
+
+.progression { display:block }
+.progression caption { display:block }
+.progression thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+.progression tbody { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px }
+.progression tr { display:block; border:1px solid var(--border); border-radius:var(--radius-md); position:relative; background:var(--surface) }
+.progression th,.progression td { display:block; border:0; padding:8px 12px }
+.progression td::before { content:attr(data-label); display:block; font-weight:600 }
+.progression tr:not(:last-child)::after { content:"→"; position:absolute; left:100%; top:45%; width:24px; text-align:center }
+@media(max-width:768px) { .progression tbody { grid-template-columns:1fr } .progression tr:not(:last-child)::after { content:"↓"; top:100%; left:calc(50% - 12px) } }

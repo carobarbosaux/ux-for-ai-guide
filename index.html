@@ -944,283 +944,393 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
   <div class="container">
     <div class="reveal">
       <div class="eyebrow eyebrow-pu">Sección 3</div>
-      <h2 class="section-h2">Los 6 Pilares del AI Designer</h2>
-      <p class="section-lead">Todo lo que necesitas aprender, sin necesidad de escribir código. Cada pilar amplía tu intuición como diseñador/a.</p>
+      <h2 class="section-h2">Los 8 pilares del UX-AI Designer</h2>
+<p class="section-lead">Lo que necesitas aprender, sin necesidad de programar. Cada pilar incluye una decisión de diseño, un ejercicio y un entregable para tu portafolio. Es una propuesta curricular, no una taxonomía oficial de la profesión.</p>
     </div>
-    <div>
-      <div class="pilares-tabs reveal">
-        <button class="pilar-tab active" onclick="showPilar(1,this)"><span class="tab-n">01</span> Alfabetización AI</button>
-        <button class="pilar-tab" onclick="showPilar(2,this)"><span class="tab-n">02</span> HCAI</button>
-        <button class="pilar-tab" onclick="showPilar(3,this)"><span class="tab-n">03</span> Conversacional</button>
-        <button class="pilar-tab" onclick="showPilar(4,this)"><span class="tab-n">04</span> Patrones AI</button>
-        <button class="pilar-tab" onclick="showPilar(5,this)"><span class="tab-n">05</span> Prompt Engineering</button>
-        <button class="pilar-tab" onclick="showPilar(6,this)"><span class="tab-n">06</span> Ética y Confianza</button>
-      </div>
-      <div class="pilar-panels">
-
-        <!-- P1 -->
-        <div class="pilar-panel active" id="pilar-1">
-          <div class="panel-layout">
-            <div>
-              <span class="pbadge bp">Pilar 1</span>
-              <h3 class="panel-h3">Alfabetización AI para Diseñadores</h3>
-              <p class="panel-desc">No puedes diseñar para algo que no entiendes. Entender AI no significa ser científico de datos: significa saber qué problemas puede resolver, cuáles son sus límites y cómo diferencia una alucinación de una respuesta válida.</p>
-              <div class="next-step">
-                <h4>→ Tu siguiente paso</h4>
-                <ul>
-                  <li>Elige un AI tool (ChatGPT, Claude, Gemini)</li>
-                  <li>Pide lo mismo de 3 formas distintas. ¿Varían las respuestas?</li>
-                  <li>Pide algo imposible. ¿Cómo falla? ¿Cómo comunica incertidumbre?</li>
-                  <li>Asígnale un rol de UX Designer. ¿Cambia la respuesta?</li>
-                </ul>
-              </div>
-            </div>
-            <div class="panel-right">
-              <div class="ccard reveal">
-                <div class="ctag">Machine Learning</div>
-                <h4>La Máquina Aprende</h4>
-                <p>Como enseñar a un niño identificando perros sin reglas. El sistema identifica patrones en datos. Cuando falla, suele ser por generalizar mal. Tu rol: comunicar esa incertidumbre al usuario.</p>
-              </div>
-              <div class="ccard reveal">
-                <div class="ctag">NLP</div>
-                <h4>Entienden Palabras</h4>
-                <p>"Dame datos de ventas" y "Muéstrame cómo va la venta" son iguales para ti, diferentes para la máquina. NLP cierra esa brecha. Entenderlo te ayuda a escribir mejores prompts y prever malas interpretaciones.</p>
-              </div>
-              <div class="ccard reveal">
-                <div class="ctag">Generative AI</div>
-                <h4>Crea Cosas Nuevas</h4>
-                <p>Predice "dada esta entrada, ¿cuál es la siguiente palabra más probable?" repetido miles de veces. Un prompt confuso = salida confusa = <strong>mala UX</strong>. El prompt es la interfaz.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- P2 -->
-        <div class="pilar-panel" id="pilar-2">
-          <div class="panel-layout">
-            <div>
-              <span class="pbadge bb">Pilar 2</span>
-              <h3 class="panel-h3">Human-Centered AI (HCAI)</h3>
-              <p class="panel-desc">AI sin consideración humana es simplemente eficiente. Eficiencia sin empatía es peligrosa. HCAI dice: sí, AI puede hacer muchas cosas. ¿Pero debería? ¿Y cómo protegemos al humano?</p>
-              <div class="next-step">
-                <h4>→ Tu siguiente paso</h4>
-                <ul>
-                  <li>Lee los 18 principios de Microsoft HAX Toolkit</li>
-                  <li>Elige un producto AI que usas (Gmail, Netflix, ChatGPT)</li>
-                  <li>Mapea: ¿qué principio cumple bien? ¿cuál le falta?</li>
-                  <li>Anota: "Si lo rediseñara, lo cambiaría así…"</li>
-                </ul>
-              </div>
-            </div>
-            <div class="panel-right">
-              <div class="ccard reveal">
-                <div class="ctag">HAX — Principio 1</div>
-                <h4>Make AI Explainable</h4>
-                <p>Cuando el sistema decide, el usuario debe entender por qué. No basta con que sea correcta, debe ser comprensible. ¿Tooltip? ¿Panel? ¿Sección separada? La forma cambia todo.</p>
-              </div>
-              <div class="ccard reveal">
-                <div class="ctag">HAX — Principio 3</div>
-                <h4>Support Graceful Degradation</h4>
-                <p>"No entendí bien, ¿puedes reformular?" con opciones es mucho mejor que simplemente fallar. Cuando el sistema falla, no debe destruir la confianza.</p>
-              </div>
-              <div class="ccard reveal">
-                <div class="ctag">HAX — Principio 5</div>
-                <h4>Prioritize Human Agency</h4>
-                <p>El humano siempre debe sentir que está al control. AI ayuda, no reemplaza. Mantén visibles los controles manuales. Nunca ocultes la opción de "hazlo de otra forma".</p>
-              </div>
-            </div>
-          </div>
-          <div class="llevalo-block">
-            <div class="llevalo-title">→ Llévalo a un producto real</div>
-            <ul class="llevalo-qs">
-              <li>¿Dónde explica decisiones tu producto actual?</li>
-              <li>¿Dónde puede la persona corregir o deshacer?</li>
-              <li>¿En qué momento la AI actúa con demasiada autonomía?</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- P3 -->
-        <div class="pilar-panel" id="pilar-3">
-          <div class="panel-layout">
-            <div>
-              <span class="pbadge bp">Pilar 3</span>
-              <h3 class="panel-h3">Diseño Conversacional</h3>
-              <p class="panel-desc">En un formulario controlas el flujo. En una conversación, usuario y sistema van juntos. La memoria, el contexto y el manejo de la confusión son tus herramientas clave.</p>
-              <div class="next-step">
-                <h4>→ Tu siguiente paso</h4>
-                <ul>
-                  <li>Conversa en ChatGPT sin dar contexto completo</li>
-                  <li>Observa: ¿cuándo pide clarificación? ¿Cuándo asume mal?</li>
-                  <li>Reflexiona: "¿Qué cambiaría sobre cómo pide clarificación?"</li>
-                </ul>
-              </div>
-              <div class="chat-demo">
-                <div class="chat-label">Ejemplo: buena vs. mala memoria</div>
-                <div class="msg"><div class="bubble b-sys">Continuamos donde lo dejamos. Ibas a explorar tus opciones de plan…</div></div>
-                <div class="msg msg-user"><div class="bubble b-user">Quiero cambiar mi plan</div></div>
-                <div class="msg"><div class="bubble b-asst">Veo que tienes el Plan Pro. ¿Quieres algo más barato o más caro?</div></div>
-                <div class="msg"><div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>
-              </div>
-            </div>
-            <div class="panel-right">
-              <div class="ccard reveal">
-                <div class="ctag">Dialogue Flow vs. Conversational UI</div>
-                <h4>Estructura y Forma</h4>
-                <p><strong>Dialogue Flow:</strong> La estructura. "Si el usuario dice X, responde Y."<br/><strong>Conversational UI:</strong> La forma. ¿Chat? ¿Voz? ¿Botones junto al texto? Ambas son decisiones de diseño.</p>
-              </div>
-              <div class="ccard reveal">
-                <div class="ctag">Context & Memory</div>
-                <h4>La Diferencia que Importa</h4>
-                <p>Una buena conversación recuerda: "Veo que tienes el Plan Pro." La diferencia es memoria. Tu trabajo: diseñar qué recuerda el sistema y por cuánto tiempo.</p>
-              </div>
-              <div class="ccard reveal">
-                <div class="ctag">Handling Confusion</div>
-                <h4>Falla con Gracia</h4>
-                <p><strong>Mala:</strong> "No entiendo."<br/><strong>Buena:</strong> "¿Quisiste decir X o Y? O cuéntame más." Esto es lo que hace conversaciones útiles y construye confianza sostenida.</p>
-              </div>
-            </div>
-          </div>
-          <div class="llevalo-block">
-            <div class="llevalo-title">→ Llévalo a un producto real</div>
-            <ul class="llevalo-qs">
-              <li>¿Qué recuerda el sistema hoy?</li>
-              <li>¿Qué debería recordar y qué no?</li>
-              <li>¿Cómo pide aclaración cuando no entiende bien?</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- P4 -->
-        <div class="pilar-panel" id="pilar-4">
-          <div class="panel-layout">
-            <div>
-              <span class="pbadge bw">Pilar 4</span>
-              <h3 class="panel-h3">Patrones de Experiencia AI</h3>
-              <p class="panel-desc">Un design system tradicional define componentes. Un AI Experience Pattern define comportamientos: cómo aprende el sistema, qué hace automáticamente, cómo comunica incertidumbre.</p>
-              <div class="next-step">
-                <h4>→ Tu siguiente paso</h4>
-                <ul>
-                  <li>Identifica 3 productos AI que usas</li>
-                  <li>Para cada uno, documenta UN patrón de comportamiento</li>
-                  <li>Pregunta: "¿Cómo fue diseñado? ¿Funcionaría mejor diferente?"</li>
-                </ul>
-              </div>
-            </div>
-            <div class="panel-right">
-              <div class="ccard reveal">
-                <div class="ctag">Memory Pattern</div>
-                <h4>¿Qué recuerda el sistema?</h4>
-                <div class="pblock"><span class="pk">Pattern:</span> <span class="pv">Conversational Memory</span>
-<span class="pk">When:</span>    <span class="pv">New session starts</span>
-<span class="pk">System:</span>  <span class="pv">Loads last 3 session summary</span>
-<span class="pk">UI:</span>      <span class="pv">"Continuamos donde lo dejamos"</span>
-<span class="pk">Privacy:</span> <span class="pv">User can delete anytime</span></div>
-              </div>
-              <div class="ccard reveal">
-                <div class="ctag">Autonomy Pattern</div>
-                <h4>¿Qué hace sin pedirlo?</h4>
-                <div class="pblock"><span class="pk">Pattern:</span> <span class="pv">Suggestion Without Action</span>
-<span class="pk">System:</span>  <span class="pv">Context-based suggestions</span>
-<span class="pk">UI:</span>      <span class="pv">"Basado en tu proyecto anterior…"</span>
-<span class="pk">Never:</span>   <span class="pv">Suggestion auto-applies</span></div>
-              </div>
-              <div class="ccard reveal">
-                <div class="ctag">Uncertainty Pattern</div>
-                <h4>¿Cómo muestra incertidumbre?</h4>
-                <div class="pblock"><span class="pk">Pattern:</span> <span class="pv">Confidence Indicator</span>
-<span class="pk">Shows:</span>   <span class="pv">Low / Medium / High</span>
-<span class="pk">Explains:</span><span class="pv">"Tengo confianza media porque…"</span>
-<span class="pk">Offers:</span>  <span class="pv">"¿Quieres que lo verifique?"</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- P5 -->
-        <div class="pilar-panel" id="pilar-5">
-          <div class="panel-layout">
-            <div>
-              <span class="pbadge bb">Pilar 5</span>
-              <h3 class="panel-h3">Prompt Engineering para Diseñadores</h3>
-              <p class="panel-desc">En un mundo donde la interfaz es texto o voz, el prompt es la interfaz. Un prompt bien diseñado es UX. Un prompt confuso es mala UX. Tú eres quien entiende eso mejor que cualquier ingeniero.</p>
-              <div class="next-step">
-                <h4>→ Tu siguiente paso</h4>
-                <ul>
-                  <li>Escribe un prompt malo sobre tu proyecto actual</li>
-                  <li>Reescríbelo con los 3 elementos clave</li>
-                  <li>Compara las respuestas: ¿cuál fue mejor y por qué?</li>
-                  <li>Mantén un "prompt cookbook" con los que funcionan</li>
-                </ul>
-              </div>
-            </div>
-            <div class="panel-right">
-              <div class="ccard reveal">
-                <div class="ctag">Elemento 1 — Claridad</div>
-                <h4>Especificidad que guía</h4>
-                <p><strong style="color:var(--text-sm)">Mala:</strong> "Necesito ayuda con mi diseño"<br/><br/><strong style="color:var(--gr-dk)">Buena:</strong> "Tengo un formulario de 10 campos que usuarios encuentran abrumador. ¿Qué técnicas de UX puedo usar para simplificarlo?"</p>
-              </div>
-              <div class="ccard reveal">
-                <div class="ctag">Elemento 2 — Contexto</div>
-                <h4>El contexto mejora todo</h4>
-                <p><strong style="color:var(--text-sm)">Mala:</strong> "¿Es buena esta idea?"<br/><br/><strong style="color:var(--gr-dk)">Buena:</strong> "Estoy diseñando para padres que monitorean el progreso escolar de sus hijos. La idea es un resumen de 30 segundos con alertas…"</p>
-              </div>
-              <div class="ccard reveal">
-                <div class="ctag">Elemento 3 — Restricciones</div>
-                <h4>Los límites focalizan</h4>
-                <p>El sistema necesita saber sus límites para enfocar:<br/>"Responde en máximo 100 palabras" · "Tono casual" · "Solo WCAG 2.1 AA"</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- P6 -->
-        <div class="pilar-panel" id="pilar-6">
-          <div class="panel-layout">
-            <div>
-              <span class="pbadge bd">Pilar 6</span>
-              <h3 class="panel-h3">Ética, Sesgo y Confianza</h3>
-              <p class="panel-desc">Esto no es "ética extra". Es fundamental. AI amplifica: si hay un sesgo en los datos de entrenamiento, el sistema lo perpetúa a escala masiva. Tu rol como diseñador/a es cuestionarlo desde el primer día.</p>
-              <div class="next-step">
-                <h4>→ Tu siguiente paso</h4>
-                <ul>
-                  <li>Elige un sistema AI que usas o conoces</li>
-                  <li>Para cada área anota: "Bien hecho:" / "Podría mejorar:"</li>
-                  <li>Reflexiona: "¿Cuál es mi responsabilidad aquí?"</li>
-                  <li>Leer: Fairness in ML — Google (short course, gratis)</li>
-                </ul>
-              </div>
-            </div>
-            <div class="panel-right">
-              <div class="ccard reveal">
-                <div class="ctag">Fairness</div>
-                <h4>Justicia desde el diseño</h4>
-                <p>¿El sistema trata a todos equitativamente? Pregunta en el diseño: "¿Podría este sistema discriminar a algún grupo?" Si la respuesta es sí, diseña mitigaciones antes de construir.</p>
-              </div>
-              <div class="ccard reveal">
-                <div class="ctag">Transparency + Accountability</div>
-                <h4>Transparencia y Responsabilidad</h4>
-                <p>El usuario debe saber qué hace el sistema y por qué. Siempre debe existir una forma de que un humano revise, cuestione y revoque decisiones del sistema.</p>
-              </div>
-              <div class="ccard reveal">
-                <div class="ctag">Privacy + Inclusion</div>
-                <h4>Privacidad e Inclusión</h4>
-                <p>Controles de privacidad accesibles, no enterrados en 10 clics. Prueba con usuarios diversos. Considera idiomas, culturas y habilidades diferentes.</p>
-              </div>
-            </div>
-          </div>
-          <div class="llevalo-block">
-            <div class="llevalo-title">→ Llévalo a un producto real</div>
-            <ul class="llevalo-qs">
-              <li>¿Qué grupo podría verse afectado por una mala decisión del sistema?</li>
-              <li>¿Hay una forma clara de escalar a revisión humana?</li>
-              <li>¿El usuario entiende qué decide la AI y qué decide el sistema por reglas?</li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-    </div>
+<div class="pilares-tabs" role="tablist" aria-label="Pilares del UX for AI" hidden><button class="pilar-tab active" type="button" role="tab" id="tab-pilar-1" aria-controls="pilar-1" aria-selected="true" tabindex="0"><span class="tab-n">01</span> Alfabetización</button>
+<button class="pilar-tab" type="button" role="tab" id="tab-pilar-2" aria-controls="pilar-2" aria-selected="false" tabindex="-1"><span class="tab-n">02</span> HCAI y Research</button>
+<button class="pilar-tab" type="button" role="tab" id="tab-pilar-3" aria-controls="pilar-3" aria-selected="false" tabindex="-1"><span class="tab-n">03</span> Contexto</button>
+<button class="pilar-tab" type="button" role="tab" id="tab-pilar-4" aria-controls="pilar-4" aria-selected="false" tabindex="-1"><span class="tab-n">04</span> Interacción</button>
+<button class="pilar-tab" type="button" role="tab" id="tab-pilar-5" aria-controls="pilar-5" aria-selected="false" tabindex="-1"><span class="tab-n">05</span> Agentes</button>
+<button class="pilar-tab" type="button" role="tab" id="tab-pilar-6" aria-controls="pilar-6" aria-selected="false" tabindex="-1"><span class="tab-n">06</span> Patrones</button>
+<button class="pilar-tab" type="button" role="tab" id="tab-pilar-7" aria-controls="pilar-7" aria-selected="false" tabindex="-1"><span class="tab-n">07</span> Evaluación</button>
+<button class="pilar-tab" type="button" role="tab" id="tab-pilar-8" aria-controls="pilar-8" aria-selected="false" tabindex="-1"><span class="tab-n">08</span> IA responsable</button>
+</div>
+<div class="pilar-panels">
+<div class="pilar-panel" id="pilar-1" role="tabpanel" aria-labelledby="tab-pilar-1" tabindex="0">
+<div class="panel-layout">
+<div class="panel-intro"><span class="pbadge bp">Pilar 1</span>
+<p class="revision-note">Ya sabes: Entender el medio → Evoluciona a: Entender modelos, contexto y límites</p>
+<h3 class="panel-h3">Alfabetización en IA y pensamiento sistémico</h3>
+<p class="panel-desc">Para diseñar un producto con IA necesitas entender qué puede hacer el sistema, qué información utiliza y en qué circunstancias puede equivocarse. No hace falta entrenar modelos, pero sí distinguir entre un modelo y el producto que lo utiliza.</p>
+<h4>Conceptos clave</h4>
+<div class="concept-tags"><span class="pbadge bp">Machine learning</span> <span class="pbadge bp">Clasificación</span> <span class="pbadge bp">Predicción</span> <span class="pbadge bp">Recomendación</span> <span class="pbadge bp">IA generativa</span> <span class="pbadge bp">LLM</span> <span class="pbadge bp">Modelos multimodales</span> <span class="pbadge bp">Entrenamiento vs. inferencia</span> <span class="pbadge bp">Tokens y ventana de contexto</span> <span class="pbadge bp">Alucinaciones</span> <span class="pbadge bp">Verificación</span> <span class="pbadge bp">Reglas deterministas</span> <span class="pbadge bp">Modelo vs. sistema</span>
+</div>
+<div class="next-step">
+<h4>Tu siguiente paso</h4>
+<ul><li>Escribe un texto ficticio con hechos que conozcas bien (por ejemplo, una política de devoluciones inventada).</li>
+<li>Pide a un asistente de IA generalista que lo clasifique, lo resuma y extraiga datos concretos.</li>
+<li>Repite la misma petición tres veces. ¿Qué cambia y qué se mantiene?</li>
+<li>Verifica cada resultado contra el texto: ¿qué inventó, qué omitió, qué acertó?</li>
+<li>Para cada tarea, decide: ¿bastaba una regla, una búsqueda o hacía falta un modelo?</li></ul>
+</div>
+</div>
+<div class="panel-right">
+<div class="ccard reveal">
+<div class="ctag">MACHINE LEARNING</div>
+<h4>Aprende patrones a partir de datos</h4>
+<p>Un modelo de machine learning se entrena con ejemplos para clasificar, predecir o recomendar, en lugar de seguir reglas escritas a mano. Por eso puede fallar con casos que no se parecen a sus datos. Para UX: decide cómo se comunica un error y cómo se corrige.</p>
+</div>
+<div class="ccard reveal">
+<div class="ctag">IA GENERATIVA Y LLM</div>
+<h4>Genera, no consulta</h4>
+<p>Un LLM genera texto como secuencias de tokens a partir de lo que recibe en su contexto: instrucciones, conversación, documentos. Existen otros modelos generativos de imagen, audio o vídeo. Que una respuesta sea fluida no significa que esté verificada, y el modelo no siempre sabe detectar sus propios errores.</p>
+</div>
+<div class="ccard reveal">
+<div class="ctag">MODELO VS. SISTEMA</div>
+<h4>El modelo no es el producto</h4>
+<p>El producto combina modelo, instrucciones, datos, herramientas, reglas deterministas e interfaz. Muchos fallos que la persona percibe como «la IA se equivocó» vienen del contexto o de las reglas. Para UX: identifica qué pieza decide cada comportamiento.</p>
+</div>
+</div>
+</div>
+<div class="llevalo-block">
+<h4>Llévalo a un producto real</h4>
+<ul class="llevalo-qs"><li>¿Qué parte de tu producto usa un modelo y qué parte reglas?</li>
+<li>¿Qué información recibe el sistema en cada momento?</li>
+<li>¿Dónde puede equivocarse y quién se daría cuenta?</li></ul></div><p class="mmet-note"><strong>Entregable para tu portafolio:</strong> Mapa de capacidades, limitaciones y riesgos de una funcionalidad.</p><div class="spec-add"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8 M8 16h6"/></svg><div class="spec-fields"><strong>Añade a tu spec</strong><p><strong>Capacidades:</strong> qué puede hacer el sistema, con qué tecnología (reglas, búsqueda o modelo) y dónde puede fallar.</p></div></div></div>
+<div class="pilar-panel" id="pilar-2" role="tabpanel" aria-labelledby="tab-pilar-2" tabindex="0">
+<div class="panel-layout">
+<div class="panel-intro"><span class="pbadge bp">Pilar 2</span>
+<p class="revision-note">Ya sabes: Test de usabilidad → Evoluciona a: Investigar modelos mentales y confianza</p>
+<h3 class="panel-h3">Human-Centered AI y UX Research</h3>
+<p class="panel-desc">Diseñar IA centrada en las personas implica investigar qué necesitan, cómo interpretan el sistema y qué consecuencias tiene su uso. El objetivo no es que confíen más en la IA, sino que sepan cuándo confiar, cuándo comprobar y cuándo intervenir.</p>
+<h4>Conceptos clave</h4>
+<div class="concept-tags"><span class="pbadge bp">Modelos mentales</span> <span class="pbadge bp">Oportunidades de IA</span> <span class="pbadge bp">Calibración de confianza</span> <span class="pbadge bp">Sesgo de automatización</span> <span class="pbadge bp">Carga cognitiva</span> <span class="pbadge bp">Agencia humana</span> <span class="pbadge bp">Efectos a largo plazo</span> <span class="pbadge bp">Accesibilidad</span>
+</div>
+<div class="next-step">
+<h4>Tu siguiente paso</h4>
+<ul><li>Lee las 18 directrices de interacción humano-IA del HAX Toolkit de Microsoft y elige cuatro que apliquen a tu producto.</li>
+<li>Prepara un prototipo con un resultado incorrecto y otro ambiguo. Usa datos ficticios, nunca datos sensibles reales.</li>
+<li>Haz entre tres y cinco sesiones cortas: ¿la persona detecta el error?, ¿entiende el alcance de la IA?, ¿consigue corregirlo?</li>
+<li>Anota qué modelo mental tenía de la IA antes y después de usarla.</li></ul>
+</div>
+</div>
+<div class="panel-right">
+<div class="ccard reveal">
+<div class="ctag">HAX · G11 — Make clear why the system did what it did</div>
+<h4>Explica el porqué</h4>
+<p>Cuando el sistema sugiere o decide algo, la persona debe poder entender en qué se basó. No basta con que sea correcto: debe ser comprensible. ¿Tooltip? ¿Panel? ¿Sección aparte? La forma cambia todo.</p>
+</div>
+<div class="ccard reveal">
+<div class="ctag">HAX · G10 — Scope services when in doubt</div>
+<h4>Acota cuando hay duda</h4>
+<p>Si el sistema no está seguro de qué quiere la persona, es mejor acotar o preguntar que adivinar: «¿Te refieres a la reunión del martes o a la del jueves?». Recuperarse de un fallo es un tema transversal a varias directrices, no un sinónimo de esta.</p>
+</div>
+<div class="ccard reveal">
+<div class="ctag">Síntesis de HAX · G8, G9 y G17</div>
+<h4>Mantén la agencia humana</h4>
+<p>Que la persona pueda descartar una sugerencia sin esfuerzo (G8), corregirla fácilmente (G9) y ajustar globalmente cómo se comporta el sistema (G17). La IA ayuda; la persona decide.</p>
+<p class="revision-note">Síntesis editorial: no es una directriz única del HAX Toolkit.</p>
+</div>
+</div>
+</div>
+<div class="llevalo-block">
+<h4>Llévalo a un producto real</h4>
+<ul class="llevalo-qs"><li>¿Dónde explica decisiones tu producto actual?</li>
+<li>¿Dónde puede la persona corregir, descartar o deshacer?</li>
+<li>¿En qué momento la IA actúa con demasiada autonomía?</li>
+<li>¿En qué casos conviene que la persona compruebe antes de aceptar?</li></ul></div><p class="mmet-note"><strong>Entregable para tu portafolio:</strong> Mapa de necesidades, modelos mentales, riesgos y oportunidades, con evidencia de investigación.</p><div class="spec-add"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8 M8 16h6"/></svg><div class="spec-fields"><strong>Añade a tu spec</strong><p><strong>Persona y tarea:</strong> qué necesita, qué espera de la IA y cuándo debe comprobar.</p></div></div></div>
+<div class="pilar-panel" id="pilar-3" role="tabpanel" aria-labelledby="tab-pilar-3" tabindex="0">
+<div class="panel-layout">
+<div class="panel-intro"><span class="pbadge bp">Pilar 3</span>
+<p class="revision-note">Ya sabes: Prompt y handoff → Evoluciona a: Spec de comportamiento compartida</p>
+<h3 class="panel-h3">Diseño de contexto y comportamiento</h3>
+<p class="revision-note">Context &amp; Behavior Design</p>
+<p class="panel-desc">Una experiencia con IA no depende solo de lo que escribe la persona. También depende de las instrucciones, la información disponible, las herramientas, las restricciones y el comportamiento que define el producto. Tu papel es ayudar a decidir cómo trabajan juntas esas piezas.</p>
+<h4>Conceptos clave</h4>
+<div class="concept-tags"><span class="pbadge bp">Specs de comportamiento</span> <span class="pbadge bp">Instrucciones del sistema</span> <span class="pbadge bp">Intención</span> <span class="pbadge bp">Contexto de sesión</span> <span class="pbadge bp">Memoria persistente</span> <span class="pbadge bp">Datos de cuenta</span> <span class="pbadge bp">Grounding</span> <span class="pbadge bp">RAG</span> <span class="pbadge bp">Herramientas y APIs</span> <span class="pbadge bp">Salidas estructuradas</span> <span class="pbadge bp">Reglas y restricciones</span> <span class="pbadge bp">Instrucciones vs. controles verificables</span> <span class="pbadge bp">Criterios de aceptación</span>
+</div>
+<div class="next-step">
+<h4>Tu siguiente paso</h4>
+<ul><li>Toma un prompt que uses a menudo y conviértelo en una spec con la plantilla de este pilar.</li>
+<li>Escribe la spec de un asistente de soporte para tres casos: una solicitud clara, una con información insuficiente y una acción no autorizada.</li>
+<li>Para cada caso, especifica qué fuentes consulta, qué reglas aplica, qué respuesta esperas y cuándo escala a una persona del equipo.</li>
+<li>Pide a alguien que no conozca el proyecto que lea tu spec: ¿podría decir si el sistema la cumple?</li></ul>
+</div>
+</div>
+<div class="panel-right">
+<div class="ccard reveal">
+<div class="ctag">CONTEXTO</div>
+<h4>Qué recibe el sistema</h4>
+<p>Instrucciones del producto, conversación, datos de la cuenta, documentos recuperados y resultados de herramientas. Lo que no está en el contexto, el sistema no lo sabe. Diseñar el contexto es decidir qué información llega, de dónde sale y cuándo deja de ser válida.</p>
+</div>
+<div class="ccard reveal">
+<div class="ctag">GROUNDING Y RAG</div>
+<h4>Responder desde la evidencia</h4>
+<p>RAG recupera información relevante para apoyar la respuesta. Ayuda a la precisión y a la trazabilidad, pero por sí solo no garantiza que la fuente esté actualizada, que la respuesta sea exacta ni que las citas sean fieles. Para UX: muestra de dónde sale cada dato.</p>
+</div>
+<div class="ccard reveal">
+<div class="ctag">INSTRUCCIONES VS. CONTROLES</div>
+<h4>Una instrucción no es un candado</h4>
+<p>Escribir «no compartas datos personales» en un prompt no es un mecanismo de seguridad. Los permisos, los datos sensibles y las acciones críticas necesitan controles del sistema. La accesibilidad tampoco se garantiza con una instrucción: se diseña y se prueba.</p>
+</div>
+</div>
+</div>
+<div class="guide-block" id="prompt-a-spec">
+<h4>Del prompt a la spec</h4>
+<p>Un prompt es una instrucción puntual: sirve para tu trabajo diario (AI for UX) y para explorar comportamientos. Pero un producto no puede depender de que alguien escriba bien cada vez. Cuando diseñas para IA, lo que entregas es una spec: una descripción del comportamiento esperado que el equipo puede implementar, revisar y evaluar.</p>
+<div class="table-scroll">
+<table class="progression"><caption>Del prompt a la spec verificable</caption>
+<thead>
+<tr><th scope="col">Etapa</th><th scope="col">Para qué</th><th scope="col">Quién lo usa</th><th scope="col">Qué contiene</th><th scope="col">Si falla</th></tr></thead>
+<tbody>
+<tr><th scope="row">Prompt</th><td data-label="Para qué">Pedir algo una vez</td><td data-label="Quién lo usa">Tú</td><td data-label="Qué contiene">Claridad, contexto, restricciones · Ejemplo: «Usa lenguaje claro y sigue WCAG 2.2 AA».</td><td data-label="Si falla">Lo reescribes</td></tr>
+<tr><th scope="row">Spec de comportamiento</th><td data-label="Para qué">Definir cómo debe comportarse el producto</td><td data-label="Quién lo usa">Diseño, producto, ingeniería</td><td data-label="Qué contiene">Objetivo, contexto, fuentes, reglas, límites, fallbacks, ejemplos</td><td data-label="Si falla">Se corrige el diseño</td></tr>
+<tr><th scope="row">Spec verificable</th><td data-label="Para qué">Comprobar que lo hace</td><td data-label="Quién lo usa">Todo el equipo, en cada cambio</td><td data-label="Qué contiene">Lo anterior + criterios de aceptación y casos de prueba</td><td data-label="Si falla">Una eval lo detecta</td></tr></tbody></table>
+</div>
+<p>Lo que aprendiste escribiendo prompts no se pierde: claridad, contexto y restricciones siguen siendo la base de una buena spec. La diferencia es que una spec también dice qué está fuera de alcance, qué hacer cuando algo falla y cómo sabremos que funciona.</p>
+<h5>Anatomía de una spec</h5>
+<pre class="pblock spec-template">Spec: Asistente de cambio de plan
+Objetivo:        ayudar a cambiar de plan sin errores de facturación  <span class="spec-ref">P2</span>
+Persona y tarea: cliente que quiere pagar menos o tener más funciones  <span class="spec-ref">P2</span>
+Contexto:        datos de cuenta (plan actual, fecha de renovación), catálogo de planes vigente  <span class="spec-ref">P1 · P3</span>
+Puede:           comparar planes, recomendar, preparar el cambio  <span class="spec-ref">P1 · P3</span>
+Necesita permiso: confirmar el cambio y el cobro  <span class="spec-ref">P5</span>
+No debe:         prometer descuentos que no estén en el catálogo  <span class="spec-ref">P1 · P3</span>
+Si falta info:   preguntar una sola cosa a la vez  <span class="spec-ref">P3</span>
+Si falla:        explicar qué no pudo hacer y ofrecer soporte humano  <span class="spec-ref">P3</span>
+Interacción:     comparador visual de planes + chat opcional; resultado editable  <span class="spec-ref">P4</span>
+Tono:            cercano y claro, sin tecnicismos  <span class="spec-ref">P4</span>
+Patrones:        vista previa antes de confirmar · evidencia del precio · historial del cambio  <span class="spec-ref">P6</span>
+Aceptación:      el plan propuesto existe · el precio coincide con el catálogo ·  <span class="spec-ref">P7</span>
+                 nunca ejecuta el cambio sin confirmación explícita
+Casos de prueba: petición clara · petición ambigua · plan inexistente · error de pago  <span class="spec-ref">P7</span>
+Riesgos:         cobro incorrecto → confirmación con importe final y escalado a soporte  <span class="spec-ref">P8</span></pre>
+<p class="revision-note">Las etiquetas P1 a P8 indican qué pilar aporta cada campo de la plantilla.</p>
+<p>No tienes que rellenarla ahora. Cada pilar de la guía te ayuda a completar una parte: verás la indicación «Añade a tu spec» al final de cada uno.</p>
+<p>Parte de la spec se convierte en instrucciones para el modelo y parte en reglas y permisos del sistema. Decidir qué va en cada sitio es una decisión de diseño que tomas junto con ingeniería. Los criterios de aceptación y los casos de prueba conectan directamente con el pilar de evaluación.</p>
+<p class="mmet-note">Las specs también sirven para trabajar con agentes de programación: describes qué construir, con qué restricciones y cómo verificarlo, y el agente lo implementa. Es una práctica de AI for UX y de Design Engineering, distinta de la spec de comportamiento de tu producto, pero con la misma lógica: cuanto más clara y verificable es la spec, menos depende el resultado de la suerte.</p>
+<p>Si una persona escribe una petición ambigua, no siempre es un fallo suyo ni de la UX: una buena spec define cómo debe ayudar el producto a resolver esa ambigüedad.</p>
+</div>
+<div class="llevalo-block">
+<h4>Llévalo a un producto real</h4>
+<ul class="llevalo-qs"><li>¿Qué información necesita el sistema para esta tarea y de dónde sale?</li>
+<li>¿Qué debe hacer cuando falta información?</li>
+<li>¿Qué restricción crítica depende hoy solo de una instrucción?</li></ul></div><p class="mmet-note"><strong>Entregable para tu portafolio:</strong> Spec de comportamiento: objetivo, contexto necesario, fuentes, herramientas, permisos, límites, fallbacks, criterios de aceptación y casos de prueba.</p><div class="spec-add"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8 M8 16h6"/></svg><div class="spec-fields"><strong>Añade a tu spec</strong><p><strong>Contexto y reglas:</strong> fuentes, datos, instrucciones, límites y fallbacks. Aquí nace tu spec.</p></div></div></div>
+<div class="pilar-panel" id="pilar-4" role="tabpanel" aria-labelledby="tab-pilar-4" tabindex="0">
+<div class="panel-layout">
+<div class="panel-intro"><span class="pbadge bp">Pilar 4</span>
+<p class="revision-note">Ya sabes: Microcopy y user flows → Evoluciona a: Interacción multimodal</p>
+<h3 class="panel-h3">Interacción conversacional, multimodal y generativa</h3>
+<p class="panel-desc">Diseñar la interacción con IA significa elegir cómo expresa la persona su intención, cómo recibe el resultado y cómo puede modificarlo. A veces será una conversación; otras, una acción directa, la voz, una interfaz visual o una combinación. Una experiencia inteligente no necesita tener forma de chat.</p>
+<h4>Conceptos clave</h4>
+<div class="concept-tags"><span class="pbadge bp">Gestión del diálogo</span> <span class="pbadge bp">Aclaración de intención</span> <span class="pbadge bp">Turnos e interrupciones de voz</span> <span class="pbadge bp">Texto, imagen y audio</span> <span class="pbadge bp">Interacción directa</span> <span class="pbadge bp">Edición de resultados</span> <span class="pbadge bp">Interfaces adaptativas</span> <span class="pbadge bp">Generative UI</span> <span class="pbadge bp">Alternativas accesibles equivalentes</span>
+</div>
+<div class="next-step">
+<h4>Tu siguiente paso</h4>
+<ul><li>Diseña la misma tarea (cambiar de plan de suscripción) de tres formas: conversación, formulario asistido y controles visuales.</li>
+<li>Compara qué formato minimiza el esfuerzo sin perder claridad.</li>
+<li>Para cada uno, define qué pasa si la persona se equivoca o cambia de idea.</li></ul>
+</div>
+</div>
+<div class="panel-right">
+<div class="ccard reveal">
+<div class="ctag">DIÁLOGO</div>
+<h4>Más que «si X, responde Y»</h4>
+<p>Diseñar un diálogo incluye intención, contexto, transiciones entre temas y recuperación cuando algo sale mal. La forma (chat, voz, botones junto al texto) también es una decisión de diseño.</p>
+</div>
+<div class="ccard reveal">
+<div class="ctag">DATOS, CONTEXTO Y MEMORIA</div>
+<h4>La diferencia que importa</h4>
+<p>No es lo mismo usar datos de la cuenta, recordar lo dicho en esta sesión o conservar información entre sesiones. Cada opción tiene implicaciones de privacidad, vigencia y control distintas. Tu trabajo: decidir qué usa el sistema, durante cuánto tiempo y cómo puede gestionarlo la persona.</p>
+</div>
+<div class="ccard reveal">
+<div class="ctag">ACLARAR CON CRITERIO</div>
+<h4>Falla con gracia</h4>
+<p>Mala: «No entiendo».</p>
+<p>Mejor: «¿Quieres un plan más barato o comparar qué incluye cada uno?».</p>
+<p>Y a veces es mejor avanzar con una suposición reversible y explícita: «Te muestro los planes más baratos; puedes cambiar el filtro».</p>
+</div>
+</div>
+</div>
+<div class="chat-demo">
+<h4>Ejemplo: respuesta genérica vs. respuesta con contexto</h4>
+<div class="msg msg-user">
+<div class="bubble b-user">Quiero cambiar mi plan</div>
+</div>
+<div class="msg">
+<div class="bubble b-asst">¿En qué puedo ayudarte?</div>
+</div>
+<div class="msg">
+<div class="bubble b-asst">Veo que tienes el Plan Pro. ¿Quieres algo más barato o más caro?</div>
+</div>
+<p>«Veo que tienes el Plan Pro» no tiene por qué venir de la memoria de la conversación: normalmente sale de los datos de la cuenta. Distingue siempre de dónde procede cada dato.</p>
+</div>
+<div class="llevalo-block">
+<h4>Llévalo a un producto real</h4>
+<ul class="llevalo-qs"><li>¿Qué tareas de tu producto no necesitan conversación?</li>
+<li>¿Qué recuerda hoy el sistema, de dónde lo saca y qué no debería conservar?</li>
+<li>¿Existe una alternativa equivalente para quien no puede o no quiere usar voz o chat?</li></ul></div><p class="mmet-note"><strong>Entregable para tu portafolio:</strong> Flujo multimodal con estados, controles, errores y una alternativa no conversacional.</p><div class="spec-add"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8 M8 16h6"/></svg><div class="spec-fields"><strong>Añade a tu spec</strong><p><strong>Interacción:</strong> formato, aclaraciones, edición de resultados y alternativa no conversacional.</p></div></div></div>
+<div class="pilar-panel" id="pilar-5" role="tabpanel" aria-labelledby="tab-pilar-5" tabindex="0">
+<div class="panel-layout">
+<div class="panel-intro"><span class="pbadge bp">Pilar 5</span>
+<p class="revision-note">Ya sabes: User journey → Evoluciona a: Journey de delegación</p>
+<h3 class="panel-h3">Diseño de experiencias agénticas</h3>
+<p class="revision-note">Agentic Experience Design</p>
+<p class="panel-desc">Cuando una persona delega una tarea, un agente puede decidir parte de los pasos y usar herramientas para alcanzar el objetivo. Diseñar esta experiencia implica decidir qué puede hacer, qué necesita permiso y cómo la persona entiende, supervisa o recupera el control. No todo producto con IA necesita ser un agente.</p>
+<h4>Conceptos clave</h4>
+<div class="concept-tags"><span class="pbadge bp">Agente vs. workflow</span> <span class="pbadge bp">Delegación</span> <span class="pbadge bp">Planificación y ejecución</span> <span class="pbadge bp">Acciones externas</span> <span class="pbadge bp">Alcance y permisos</span> <span class="pbadge bp">Human-in-the-loop</span> <span class="pbadge bp">Human-on-the-loop</span> <span class="pbadge bp">Autonomía ajustada al riesgo</span> <span class="pbadge bp">Iniciativa mixta</span> <span class="pbadge bp">Interrupción y recuperación</span> <span class="pbadge bp">Continuidad entre sesiones</span>
+</div>
+<div class="next-step">
+<h4>Tu siguiente paso</h4>
+<ul><li>Diseña un agente de calendario que propone horarios, detecta conflictos y pide confirmación antes de modificar eventos.</li>
+<li>Añade un caso en el que una herramienta falla y otro en el que el agente debe detenerse.</li>
+<li>Dibuja qué ve la persona antes, durante y después de cada acción.</li></ul>
+</div>
+</div>
+<div class="panel-right">
+<div class="ccard reveal">
+<div class="ctag">AGENTE VS. WORKFLOW</div>
+<h4>Quién decide los pasos</h4>
+<p>En un workflow, los pasos están definidos de antemano. En un agente, el modelo decide parte de ellos según los resultados. Más autonomía no es mejor por defecto: empieza por la solución más simple que resuelva la tarea.</p>
+</div>
+<div class="ccard reveal"><div class="ctag">AUTONOMÍA GRADUADA</div><h4>Ajustada a las consecuencias</h4><p>Sugerir → preparar → ejecutar con aprobación → ejecutar dentro de permisos previos. El nivel depende de lo que está en juego y de si la acción se puede revertir. Enviar un correo no es lo mismo que proponer un borrador.</p></div>
+<div class="ccard reveal">
+<div class="ctag">SUPERVISIÓN Y RECUPERACIÓN</div>
+<h4>La persona no pierde el hilo</h4>
+<p>Progreso real, acciones ejecutadas, pausa o cancelación cuando estén disponibles, y una forma de recuperar o compensar si algo sale mal. Human-in-the-loop: la persona aprueba antes. Human-on-the-loop: supervisa y puede intervenir.</p>
+</div>
+</div>
+</div>
+<div class="llevalo-block">
+<h4>Llévalo a un producto real</h4>
+<ul class="llevalo-qs"><li>¿Qué tareas delegaría la persona y cuáles nunca?</li>
+<li>¿Qué acción tiene consecuencias difíciles de revertir?</li>
+<li>¿Cómo sabe la persona qué hizo el agente y qué no pudo hacer?</li></ul></div><p class="mmet-note"><strong>Entregable para tu portafolio:</strong> Mapa de autonomía: acciones, permisos, checkpoints y consecuencias de cada una.</p><div class="spec-add"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8 M8 16h6"/></svg><div class="spec-fields"><strong>Añade a tu spec</strong><p><strong>Autonomía:</strong> qué puede hacer solo, qué necesita permiso y cuándo se detiene.</p></div></div></div>
+<div class="pilar-panel" id="pilar-6" role="tabpanel" aria-labelledby="tab-pilar-6" tabindex="0">
+<div class="panel-layout">
+<div class="panel-intro"><span class="pbadge bp">Pilar 6</span>
+<p class="revision-note">Ya sabes: Biblioteca de componentes → Evoluciona a: Biblioteca de patrones</p>
+<h3 class="panel-h3">Patrones de experiencia con IA</h3>
+<p class="panel-desc">Los patrones de IA resuelven problemas de interacción recurrentes: explicar capacidades, gestionar la incertidumbre, mostrar el progreso, corregir resultados y controlar acciones. Un patrón no es solo una pieza de interfaz: también describe cuándo y por qué debe aparecer.</p>
+<h4>Conceptos clave</h4>
+<div class="concept-tags"><span class="pbadge bp">Descubrimiento</span> <span class="pbadge bp">Onboarding</span> <span class="pbadge bp">Feedback</span> <span class="pbadge bp">Estados de carga y ejecución</span> <span class="pbadge bp">Manejo de errores</span> <span class="pbadge bp">Procedencia</span> <span class="pbadge bp">Edición</span> <span class="pbadge bp">Confirmaciones</span> <span class="pbadge bp">Historial</span> <span class="pbadge bp">Memoria</span>
+</div>
+<div class="next-step">
+<h4>Tu siguiente paso</h4>
+<ul><li>Identifica tres patrones en productos distintos.</li>
+<li>Documenta qué problema resuelve cada uno y cuándo aparece.</li>
+<li>Propón una alternativa accesible para uno de ellos.</li></ul></div></div><div class="panel-right"><div class="ccard reveal"><div class="ctag">Memory Pattern</div><h4>¿Qué conserva el sistema?</h4><pre class="pblock">Pattern: Contextual Continuity
+When:    la persona retoma una tarea
+System:  recupera solo lo pertinente, con origen y vigencia definidos
+UI:      "Seguimos con tu propuesta de presupuesto. ¿Retomamos desde ahí?"
+Control: ver, editar o borrar lo guardado (solo si el producto lo permite de verdad)</pre></div>
+<div class="ccard reveal"><div class="ctag">Autonomy Pattern</div><h4>¿Qué hace sin pedirlo?</h4><pre class="pblock">Pattern: Graduated Autonomy
+Levels:  sugerir → preparar → ejecutar con aprobación → ejecutar con permisos previos
+Rule:    el nivel depende de las consecuencias y la reversibilidad
+UI:      vista previa antes de cualquier acción de riesgo</pre></div>
+<div class="ccard reveal"><div class="ctag">Uncertainty Pattern</div><h4>¿Cómo muestra lo que no sabe?</h4><pre class="pblock">Pattern: Evidence &amp; Gaps
+Shows:   fuentes, supuestos, datos que faltan, conflictos
+UI:      "No encontré una política vigente sobre este trámite.
+          Puedo mostrarte los documentos disponibles o ayudarte
+          a contactar con soporte."
+Avoid:   "confianza alta/media/baja" si no está validado y calibrado</pre>
+</div>
+</div>
+</div>
+<div class="table-scroll">
+<table><caption>Patrones por momento de la experiencia</caption>
+<thead>
+<tr><th scope="col">Momento</th><th scope="col">Patrones y decisiones</th></tr></thead>
+<tbody>
+<tr><th scope="row">Antes de interactuar</th><td data-label="Patrones y decisiones">Comunicar capacidades y límites, ejemplos de tareas, alternativas accesibles</td></tr>
+<tr><th scope="row">Antes de delegar</th><td data-label="Patrones y decisiones">Objetivo, alcance, permisos, vista previa de acciones de riesgo</td></tr>
+<tr><th scope="row">Durante la ejecución</th><td data-label="Patrones y decisiones">Progreso real, estado de herramientas, resultados parciales, aclaraciones, pausa o cancelación</td></tr>
+<tr><th scope="row">Al presentar resultados</th><td data-label="Patrones y decisiones">Evidencias, procedencia, formato editable, corrección, alternativas, feedback útil</td></tr>
+<tr><th scope="row">Tras ejecutar acciones</th><td data-label="Patrones y decisiones">Confirmación basada en el resultado real, historial, recuperación, compensación o escalado</td></tr>
+<tr><th scope="row">A lo largo del tiempo</th><td data-label="Patrones y decisiones">Continuidad, preferencias, caducidad del contexto, tareas recurrentes, controles de datos, notificaciones</td></tr></tbody></table>
+</div>
+<p>Mostrar el «razonamiento» interno de un modelo no es, por sí solo, transparencia. Prioriza evidencia verificable, datos utilizados, acciones realmente ejecutadas y limitaciones relevantes.</p>
+<div class="llevalo-block">
+<h4>Llévalo a un producto real</h4>
+<ul class="llevalo-qs"><li>¿Qué momento de la tabla está peor resuelto en tu producto?</li>
+<li>¿Qué patrón aparece siempre aunque no haga falta?</li>
+<li>¿Cómo confirma tu producto que una acción se completó de verdad?</li></ul></div><p class="mmet-note"><strong>Entregable para tu portafolio:</strong> Mini biblioteca de patrones: intención, disparador, comportamiento, UI, límites y criterios de evaluación.</p><div class="spec-add"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8 M8 16h6"/></svg><div class="spec-fields"><strong>Añade a tu spec</strong><p><strong>Patrones:</strong> qué patrones usa en cada momento de la experiencia.</p></div></div></div>
+<div class="pilar-panel" id="pilar-7" role="tabpanel" aria-labelledby="tab-pilar-7" tabindex="0">
+<div class="panel-layout">
+<div class="panel-intro"><span class="pbadge bp">Pilar 7</span>
+<p class="revision-note">Ya sabes: Validar la interfaz → Evoluciona a: Research + evals</p>
+<h3 class="panel-h3">Evaluación y fiabilidad</h3>
+<p class="revision-note">AI Evaluation &amp; Reliability</p>
+<p class="panel-desc">Diseñar IA también significa definir cómo sabrás si funciona bien. No basta con comprobar que la interfaz es usable: hay que evaluar la calidad de los resultados, el comportamiento ante situaciones difíciles y las consecuencias de sus acciones.</p>
+<h4>Conceptos clave</h4>
+<div class="concept-tags"><span class="pbadge bp">Criterios de aceptación</span> <span class="pbadge bp">Casos de prueba</span> <span class="pbadge bp">Evals</span> <span class="pbadge bp">Evaluación humana</span> <span class="pbadge bp">Rúbricas</span> <span class="pbadge bp">Casos límite</span> <span class="pbadge bp">Pruebas repetidas</span> <span class="pbadge bp">Consistencia</span> <span class="pbadge bp">Observabilidad</span> <span class="pbadge bp">Latencia y coste</span>
+</div>
+<div class="next-step">
+<h4>Tu siguiente paso</h4>
+<ul><li>Prepara diez casos representativos, incluidos casos ambiguos, incorrectos y fuera de alcance.</li>
+<li>Define el resultado esperado de cada uno de forma verificable.</li>
+<li>Pásalos por tu prototipo, repite los que den resultados variables y documenta tu criterio de éxito.</li></ul>
+</div>
+</div>
+<div class="panel-right">
+<div class="ccard reveal">
+<div class="ctag">CRITERIOS DE ACEPTACIÓN</div>
+<h4>Qué es «bien»</h4>
+<p>Antes de diseñar más pantallas, define qué tiene que pasar para que un resultado sea útil, correcto y seguro. Es la base para hablar con ingeniería y producto.</p>
+</div>
+<div class="ccard reveal"><div class="ctag">EVALS</div><h4>Pruebas del comportamiento</h4><p>Una eval da una entrada al sistema y comprueba el resultado con una lógica definida: una regla, una rúbrica o una revisión humana. En agentes no basta con leer el texto: hay que comprobar el estado final y las acciones realizadas.</p></div>
+<div class="ccard reveal">
+<div class="ctag">RESEARCH + EVALS</div>
+<h4>Se complementan</h4>
+<p>Las evals dicen si el sistema hace lo esperado en casos conocidos. La investigación con personas dice si eso resuelve su necesidad. Ninguna sustituye a la otra ni garantiza la ausencia de fallos.</p>
+</div>
+</div>
+</div>
+<div class="llevalo-block">
+<h4>Llévalo a un producto real</h4>
+<ul class="llevalo-qs"><li>¿Qué casos difíciles nunca se han probado en tu producto?</li>
+<li>¿Quién decide hoy si una respuesta es «buena»?</li>
+<li>¿La latencia o el coste están limitando la experiencia?</li></ul></div><p class="mmet-note"><strong>Entregable para tu portafolio:</strong> Plan de evaluación con casos, expectativas, resultados y mejoras.</p><div class="spec-add"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8 M8 16h6"/></svg><div class="spec-fields"><strong>Añade a tu spec</strong><p><strong>Aceptación y casos de prueba:</strong> cómo sabrás que cumple la spec.</p></div></div><a href="#eval-ejemplo">Ver un ejemplo de eval paso a paso →</a></div>
+<div class="pilar-panel" id="pilar-8" role="tabpanel" aria-labelledby="tab-pilar-8" tabindex="0">
+<div class="panel-layout">
+<div class="panel-intro"><span class="pbadge bp">Pilar 8</span>
+<p class="revision-note">Ya sabes: Checklist ética → Evoluciona a: Registro de riesgos</p>
+<h3 class="panel-h3">IA responsable, seguridad y gobernanza</h3>
+<p class="panel-desc">Diseñar sistemas inteligentes implica anticipar quién podría verse perjudicado, cómo se protegen los datos y qué mecanismos existen para prevenir y corregir daños. Los riesgos no vienen solo de los datos de entrenamiento: también de las decisiones de diseño, los datos de uso y el contexto de despliegue. La responsabilidad no termina cuando se entrega la interfaz.</p>
+<h4>Conceptos clave</h4>
+<div class="concept-tags"><span class="pbadge bp">Fairness</span> <span class="pbadge bp">Inclusión</span> <span class="pbadge bp">Privacidad por diseño</span> <span class="pbadge bp">Minimización de datos</span> <span class="pbadge bp">Prompt injection</span> <span class="pbadge bp">Transparencia</span> <span class="pbadge bp">Rendición de cuentas</span> <span class="pbadge bp">Supervisión</span> <span class="pbadge bp">Accesibilidad</span> <span class="pbadge bp">Escalado a una persona</span>
+</div>
+<div class="next-step">
+<h4>Tu siguiente paso</h4>
+<ul><li>Elige un recomendador o un asistente que conozcas.</li>
+<li>Haz un mapa de personas afectadas, escenarios de daño y su gravedad.</li>
+<li>Propón una mitigación y una persona o equipo responsable para cada escenario.</li></ul>
+</div>
+</div>
+<div class="panel-right">
+<div class="ccard reveal">
+<div class="ctag">FAIRNESS E INCLUSIÓN</div>
+<h4>Justicia desde el diseño</h4>
+<p>¿El sistema trata a todas las personas de forma equitativa? Pregunta en el diseño: «¿Podría este sistema perjudicar a algún grupo?». Si la respuesta es sí, diseña mitigaciones antes de construir y prueba con personas diversas en idioma, cultura y capacidades.</p>
+</div>
+<div class="ccard reveal">
+<div class="ctag">TRANSPARENCIA Y RENDICIÓN DE CUENTAS</div>
+<h4>Alguien responde</h4>
+<p>La persona debe saber qué hace el sistema y por qué. Debe existir una forma de que alguien del equipo revise, cuestione y revoque decisiones. Ojo: una explicación generada por el modelo no es necesariamente una explicación fiel de cómo funcionó.</p>
+</div>
+<div class="ccard reveal">
+<div class="ctag">PRIVACIDAD Y SEGURIDAD</div>
+<h4>Controles reales</h4>
+<p>Recoge solo los datos necesarios. Pon los controles de privacidad a la vista, no a diez clics. Ten en cuenta riesgos como la prompt injection: contenido externo que intenta cambiar el comportamiento del sistema. No todas las acciones son reversibles: cuando no lo sean, diseña prevención, confirmación, compensación o escalado.</p>
+</div>
+</div>
+</div>
+<div class="llevalo-block">
+<h4>Llévalo a un producto real</h4>
+<ul class="llevalo-qs"><li>¿Qué grupo podría verse afectado por una mala decisión del sistema?</li>
+<li>¿Hay una forma clara de escalar a revisión humana?</li>
+<li>¿La persona entiende qué decide la IA y qué decide el sistema por reglas?</li></ul></div><p class="revision-note">La regulación depende de la jurisdicción y del contexto de uso. Si necesitas cumplimiento legal, consulta fuentes oficiales actualizadas.</p><p class="mmet-note"><strong>Entregable para tu portafolio:</strong> Registro de riesgos y decisiones de diseño.</p><div class="spec-add"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8 M8 16h6"/></svg><div class="spec-fields"><strong>Añade a tu spec</strong><p><strong>Riesgos y escalado:</strong> qué no debe hacer nunca, a quién afecta y quién responde.</p></div></div><p>Tu spec está completa. Es el núcleo de tu caso de portafolio: ahora toca prototiparla y evaluarla (<a href="#roadmap">ver la ruta, fase 3</a>).</p></div></div>
   </div>
 </section>
 
@@ -1636,13 +1746,40 @@ const secObs = new IntersectionObserver(e => {
 }, { threshold: 0.35 });
 document.querySelectorAll('section[id]').forEach(s => secObs.observe(s));
 
-// ── Pilares tabs ──
-function showPilar(n, btn) {
-  document.querySelectorAll('.pilar-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.pilar-tab').forEach(t => t.classList.remove('active'));
-  document.getElementById('pilar-' + n).classList.add('active');
-  btn.classList.add('active');
+// Las pestañas se activan solo cuando JavaScript está disponible.
+const tablist = document.querySelector('[role="tablist"]');
+const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+function selectPillar(tab, updateHash = true) {
+  for (const item of tabs) {
+    const selected = tab === item;
+    item.setAttribute('aria-selected', String(selected));
+    item.tabIndex = selected ? 0 : -1;
+    item.classList.toggle('active', selected);
+    document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+  }
+  if (updateHash) history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
 }
+function followPillarHash() {
+  const target = document.getElementById(location.hash.slice(1));
+  const panel = target?.closest('[role="tabpanel"]');
+  if (!panel) return false;
+  selectPillar(document.getElementById(panel.getAttribute('aria-labelledby')), false);
+  (target === panel ? document.getElementById('pilares') : target).scrollIntoView();
+  return true;
+}
+tablist.hidden = false;
+if (!followPillarHash()) selectPillar(tabs[0], false);
+window.addEventListener('hashchange', followPillarHash);
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectPillar(tab));
+  tab.addEventListener('keydown', event => {
+    const next = { ArrowRight:(index + 1) % tabs.length, ArrowLeft:(index + tabs.length - 1) % tabs.length, Home:0, End:tabs.length - 1 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    selectPillar(tabs[next]);
+    tabs[next].focus();
+  });
+});
 
 // ── Journal localStorage ──
 const tas = document.querySelectorAll('.jta');
