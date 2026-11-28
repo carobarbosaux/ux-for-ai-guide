@@ -187,3 +187,8 @@ section:target .eyebrow::before {
 .changes { padding-block:24px } .changes summary { cursor:pointer } .changes li { margin-block:8px } #recursos .recursos-grid { margin:16px 0 32px }
 
 #recursos .recs-card h4 { font-size:1rem; line-height:1.4 } #recursos .rmeta { color:var(--ink-muted) }
+
+/* Pares semánticos de los bloques de lectura en ambos temas. */
+.mmet-note { background:var(--tertiary-soft); color:var(--on-tertiary-soft) }
+.mmet-note strong,.mmet-note a { color:inherit }
+.ux-ai-wrap > .ux-ai-callout { color:var(--on-primary) }
