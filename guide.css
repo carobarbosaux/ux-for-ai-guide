@@ -131,3 +131,5 @@ section:target .eyebrow::before {
 .pilar-tab.active .tab-n { color: var(--secundary-200); }
 
 @media (min-width:769px) and (max-width:1050px) { .nav-inner { padding-inline:12px; gap:6px } .nav-links a { padding-inline:5px; font-size:12px } }
+
+.revision-note { font-size:.8125rem; margin-block:1rem .5rem; color:var(--ink-muted) }
