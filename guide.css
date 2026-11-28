@@ -77,7 +77,8 @@ footer, footer a { color: var(--secundary-200); }
   .cover .contents { animation-delay: 200ms; }
 
   .reveal.visible {
-    animation: desktop-entry 480ms cubic-bezier(.2, .7, .25, 1) backwards;
+    --entry-distance: 32px;
+    animation-duration: 680ms;
   }
   .reveal.visible.d2 { animation-delay: 45ms; }
   .reveal.visible.d3 { animation-delay: 85ms; }

@@ -109,10 +109,11 @@ section { padding: 96px 0; }
 
 /* El contenido es legible incluso antes de inicializar el observador. */
 @media (prefers-reduced-motion: no-preference) {
-  .reveal.visible { animation: enter-reading 260ms cubic-bezier(.16, 1, .3, 1); }
+  .reveal.awaiting-entry { opacity: .22; }
+  .reveal.visible { animation: enter-reading 580ms cubic-bezier(.22, .65, .3, 1) backwards; }
 }
 @keyframes enter-reading {
-  from { opacity: .72; transform: translateY(6px); }
+  from { opacity: .22; transform: translateY(var(--entry-distance, 22px)); }
   to { opacity: 1; transform: none; }
 }
 
@@ -1512,15 +1513,27 @@ document.getElementById('navLinks').addEventListener('click', event => {
 });
 
 // ── Reveal ──
-if ('IntersectionObserver' in window) {
-  const entryObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('visible');
-      entryObserver.unobserve(entry.target);
-    }
-  });
-  document.querySelectorAll('.reveal').forEach(element => entryObserver.observe(element));
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const pending = new Set(document.querySelectorAll('.reveal'));
+  let observer;
+  function observeReadingArea() {
+    observer?.disconnect();
+    // Un margen en píxeles depende de la altura visible, también en pantallas anchas.
+    const inset = Math.round(window.innerHeight * 0.25);
+    observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || !pending.delete(entry.target)) continue;
+        entry.target.classList.remove('awaiting-entry');
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+      if (!pending.size) window.removeEventListener('resize', observeReadingArea);
+    }, { rootMargin: `0px 0px -${inset}px 0px` });
+    pending.forEach(element => observer.observe(element));
+  }
+  pending.forEach(element => element.classList.add('awaiting-entry'));
+  observeReadingArea();
+  window.addEventListener('resize', observeReadingArea);
 }
 
 // ── Active nav ──
