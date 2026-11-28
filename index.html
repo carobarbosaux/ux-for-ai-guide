@@ -874,13 +874,43 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
 </div>
 <div class="guide-block" id="mapa-producto">
 <h3>Mapa del producto inteligente</h3>
-<ol class="product-map"><li>Necesidad humana</li>
-<li>Objetivo y criterios de éxito</li>
-<li>Capacidades y límites</li>
-<li>Modelo, contexto, datos y herramientas</li>
-<li>Comportamiento y reglas</li>
-<li>Interacción y resultados</li>
-<li>Investigación y evaluación ↺ (vuelve a 2)</li></ol><p>Es un mapa para pensar, no una arquitectura obligatoria. La investigación y la evaluación retroalimentan todas las decisiones, no solo la última.</p></div>
+<ol class="product-map" role="list">
+  <li>
+    <h4 class="map-phase">Definir el problema</h4><div class="map-step"><span class="map-number" aria-hidden="true">01</span>
+      <div><strong>Necesidad humana</strong><p>¿Qué intenta resolver la persona?</p></div>
+    </div>
+  </li>
+  <li id="mapa-criterios" tabindex="-1">
+    <div class="map-step"><span class="map-number" aria-hidden="true">02</span>
+      <div><strong>Objetivo y criterios de éxito</strong><p>¿Qué tendría que mejorar para decir que funciona?</p></div>
+    </div>
+  </li>
+  <li>
+    <h4 class="map-phase">Diseñar el sistema</h4><div class="map-step"><span class="map-number" aria-hidden="true">03</span>
+      <div><strong>Capacidades y límites</strong><p>¿Qué puede hacer el sistema y dónde debe detenerse?</p></div>
+    </div>
+  </li>
+  <li>
+    <div class="map-step"><span class="map-number" aria-hidden="true">04</span>
+      <div><strong>Modelo, contexto, datos y herramientas</strong><p>¿Con qué información y recursos puede hacerlo?</p></div>
+    </div>
+  </li>
+  <li>
+    <div class="map-step"><span class="map-number" aria-hidden="true">05</span>
+      <div><strong>Comportamiento y reglas</strong><p>¿Cuándo actúa, pide permiso o se detiene?</p></div>
+    </div>
+  </li>
+  <li>
+    <h4 class="map-phase">Probar la experiencia</h4><div class="map-step"><span class="map-number" aria-hidden="true">06</span>
+      <div><strong>Interacción y resultados</strong><p>¿Qué ve la persona y cómo puede corregir el resultado?</p></div>
+    </div>
+  </li>
+  <li>
+    <div class="map-step"><span class="map-number" aria-hidden="true">07</span>
+      <div><strong>Investigación y evaluación</strong><p>¿Qué muestran las pruebas sobre el objetivo inicial?</p><a class="map-return" href="#mapa-criterios">Volver al paso 2 para revisar los criterios <span aria-hidden="true">↶</span></a></div>
+    </div>
+  </li>
+</ol><p>Es un mapa para pensar, no una arquitectura obligatoria. La investigación y la evaluación retroalimentan todas las decisiones, no solo la última.</p></div>
   </div>
 </section>
 
