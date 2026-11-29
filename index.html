@@ -110,7 +110,7 @@ section { padding: 96px 0; }
   margin-bottom: 12px;
 }
 .section-h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 700; font-family: var(--font-display); letter-spacing: -0.01em; margin-bottom: 10px; }
-.section-lead { font-size: 16px; color: var(--text-sec); max-width: 600px; margin-bottom: 48px; line-height: 1.65; }
+.section-lead { font-size: 16px; color: var(--text-sec); margin-bottom: 48px; line-height: 1.65; }
 
 /* Se anima la pieza completa al entrar en la zona de lectura. */
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -217,7 +217,7 @@ section { padding: 96px 0; }
 }
 
 .superpower-strip h3 { font-size: 20px; font-weight: 600; color: var(--tertiary-200); margin-bottom: 6px; font-family: var(--font-display); }
-.superpower-strip p { font-size: 14px; line-height: 22px; color: var(--secundary-200); max-width: 500px; }
+.superpower-strip p { font-size: 14px; line-height: 22px; color: var(--secundary-200); }
 
 /* ═══════════════════════════════════════
    AI DESIGN — White + blue-dark quote
@@ -446,7 +446,6 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
   color: var(--ink-brand); margin-bottom: 16px;
 }
 .antes-sub {
-  max-width: 62ch;
   font-size: 16px; color: var(--text-sec); margin-bottom: 28px; line-height: 1.6;
 }
 .truths-grid {
@@ -820,57 +819,6 @@ footer { background: var(--dk-wm); border-top: 1px solid rgba(255,255,255,0.05);
 </div>
 <p class="ux-ai-callout">No son roles excluyentes: una misma persona puede usar IA para diseñar y, a la vez, diseñar productos con IA.</p>
 <p class="ux-ai-callout">Tu foco ya no está solo en la pantalla. También está en cómo se comporta el sistema, cómo comunica lo que hace, qué decide y cómo deja espacio para que la persona mantenga el control.</p>
-</div>
-<div class="guide-block" id="tipologias">
-  <h3>Qué tipos de producto con IA puedo diseñar</h3>
-  <ul class="type-examples">
-    <li class="type-entry">
-      <h4>Funcionalidad con IA</h4>
-      <div class="type-sequence"><span>Foto</span><span aria-hidden="true" class="type-arrow">→</span><span>Etiqueta</span></div>
-      <p>Clasificar fotografías automáticamente.</p>
-      <div class="type-decision">
-        <span>Decisión de diseño</span>
-        <p>¿Cómo corrige la persona una clasificación?</p>
-      </div>
-    </li>
-    <li class="type-entry">
-      <h4>Sistema predictivo o recomendador</h4>
-      <div class="type-sequence"><span>Preferencias</span><span aria-hidden="true" class="type-arrow">→</span><span>Sugerencias</span></div>
-      <p>Recomendar contenidos.</p>
-      <div class="type-decision">
-        <span>Decisión de diseño</span>
-        <p>¿Cómo se explican y se ajustan las recomendaciones?</p>
-      </div>
-    </li>
-    <li class="type-entry">
-      <h4>Asistente</h4>
-      <div class="type-sequence"><span>Petición</span><span aria-hidden="true" class="type-arrow">→</span><span>Borrador</span></div>
-      <p>Ayudar a redactar un correo.</p>
-      <div class="type-decision">
-        <span>Decisión de diseño</span>
-        <p>¿Cuándo pedir aclaraciones o proponer alternativas?</p>
-      </div>
-    </li>
-    <li class="type-entry">
-      <h4>Workflow con IA</h4>
-      <div class="type-sequence"><span>Solicitud</span><span aria-hidden="true" class="type-arrow">→</span><span>Clasificación</span><span aria-hidden="true" class="type-arrow">→</span><span>Borrador</span></div>
-      <p>Clasificar solicitudes y generar un borrador siguiendo pasos definidos.</p>
-      <div class="type-decision">
-        <span>Decisión de diseño</span>
-        <p>¿Qué ocurre si una etapa falla?</p>
-      </div>
-    </li>
-    <li class="type-entry">
-      <h4>Agente</h4>
-      <div class="type-sequence"><span>Objetivo</span><span aria-hidden="true" class="type-arrow">→</span><span>Resultado parcial</span><span aria-hidden="true" class="type-arrow">→</span><span>Siguiente paso</span></div>
-      <p>Investigar, elegir herramientas y adaptar los siguientes pasos según los resultados.</p>
-      <div class="type-decision">
-        <span>Decisión de diseño</span>
-        <p>¿Qué delega la persona, qué puede ejecutar el agente y cuándo debe detenerse?</p>
-      </div>
-    </li>
-  </ul>
-  <p class="type-note">No es una escalera evolutiva. Las configuraciones se combinan: un asistente puede apoyarse en workflows o en agentes. La diferencia entre workflow y agente es de arquitectura: en un <strong>workflow</strong> los pasos están predefinidos; en un <strong>agente</strong>, el modelo decide parte de ellos.</p>
 </div>
 <div class="guide-block" id="mapa-producto">
 <h3>Mapa del producto inteligente</h3>
